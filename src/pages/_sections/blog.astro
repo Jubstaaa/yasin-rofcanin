@@ -2,33 +2,33 @@
 import { imageUrl } from '@/lib/image-url'
 const blogs = [
     {
-        title: 'Balanced lives help us all',
+        date: 'November 2019',
         description:
             'The more family-friendly employers are, the greater the benefits for them, their staff and society as a whole.',
+        image: imageUrl('blog-1.webp'),
         publishers: 'Mireia Las Heras and Yasin Rofcanin',
         site: 'Financial Times',
-        date: 'November 2019',
-        image: imageUrl('blog-1.webp'),
+        title: 'Balanced lives help us all',
         url: 'https://www.ft.com/content/2c50fadc-01f0-11ea-be59-e49b2a136b8d',
     },
     {
-        title: 'Why business should do more for employees looking after elderly relatives',
+        date: 'November 2018',
         description:
             'The word’s population of elderly people – aged 70 or over – is expected to increase sharply in the coming decades. Many of these people will need some kind of care – and much of that care will come from family members who already have time-consuming jobs.',
+        image: imageUrl('blog-2.webp'),
         publishers: 'Yasin Rofcanin',
         site: 'The Conversation',
-        date: 'November 2018',
-        image: imageUrl('blog-2.webp'),
+        title: 'Why business should do more for employees looking after elderly relatives',
         url: 'https://theconversation.com/why-business-should-do-more-for-employees-looking-after-elderly-relatives-98275',
     },
     {
-        title: 'Empathy in organisations: How considerate managers improve employee performance',
+        date: undefined,
         description:
             'Dr Yasin Rofcanin is exploring the links between employee wellbeing and organisational productivity.',
+        image: imageUrl('blog-3.webp'),
         publishers: 'Yasin Rofcanin',
         site: 'University of Bath',
-        date: undefined,
-        image: imageUrl('blog-3.webp'),
+        title: 'Empathy in organisations: How considerate managers improve employee performance',
         url: 'https://www.bath.ac.uk/case-studies/empathy-in-organisations-how-considerate-managers-improve-employee-performance/',
     },
 ]
@@ -48,24 +48,24 @@ const blogs = [
                         </h3>
                         <p>{item.description}</p>
                         <p class="font-semibold">
-                            {item.publishers} - {item.site} {item.date && ` - ${item.date}`}
+                            {item.publishers} - {item.site}{' '}
+                            {item.date && ` - ${item.date}`}
                         </p>
                     </div>
                     <a
-                        href={item.url}
-                        target="_blank"
-                        class="flex w-60 items-center justify-center"
                         aria-hidden="true"
+                        class="flex w-60 items-center justify-center"
+                        href={item.url}
                         tabindex="-1"
-                    >
+                        target="_blank">
                         <img
-                            class="h-auto w-full object-contain"
-                            src={item.image}
                             alt={item.title}
-                            width="500"
+                            class="h-auto w-full object-contain"
+                            decoding="async"
                             height="500"
                             loading="lazy"
-                            decoding="async"
+                            src={item.image}
+                            width="500"
                         />
                     </a>
                 </div>

@@ -1,10 +1,9 @@
+import { build } from 'astro'
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-
-import { build } from 'astro'
 
 import { CDN_BASE_URL } from '@/lib/image-url'
 
@@ -21,7 +20,7 @@ beforeAll(async () => {
 }, 120_000)
 
 async function collect(selector: string, attribute: string) {
-    const values: (string | null)[] = []
+    const values: (null | string)[] = []
     await new HTMLRewriter()
         .on(selector, {
             element(element) {
@@ -51,7 +50,9 @@ describe('built homepage', () => {
     })
 
     test('links every menu entry to an existing section', async () => {
-        const targets = (await collect('nav a', 'href')).filter(Boolean) as string[]
+        const targets = (await collect('nav a', 'href')).filter(
+            Boolean
+        ) as string[]
         const ids = await collect('[id]', 'id')
         expect(targets.length).toBeGreaterThan(0)
         for (const target of targets) expect(ids).toContain(target.slice(1))
@@ -60,7 +61,10 @@ describe('built homepage', () => {
 
 describe('content security policy', () => {
     test('ships a CSP that pins scripts and frames', async () => {
-        const [policy] = await collect('meta[http-equiv="content-security-policy"]', 'content')
+        const [policy] = await collect(
+            'meta[http-equiv="content-security-policy"]',
+            'content'
+        )
         expect(policy).toContain("default-src 'self'")
         expect(policy).toContain('frame-src https://www.youtube-nocookie.com')
         expect(policy).toMatch(/script-src [^;]*'sha256-/)

@@ -18,59 +18,60 @@ const menus = [
 ---
 
 <div
-    data-header
     class="fixed top-0 left-0 z-50 h-20 w-full bg-white shadow-md transition-transform duration-300 data-hidden:-translate-y-full"
->
+    data-header>
     <header class="container mx-auto flex items-center justify-between px-4 py-2 lg:px-0">
         <img
-            src={imageUrl('logo.webp')}
-            class="h-14 w-auto"
-            width="200"
-            height="60"
             alt="Yasin Rofcanin Logo"
+            class="h-14 w-auto"
+            height="60"
+            src={imageUrl('logo.webp')}
+            width="200"
         />
-        <nav aria-label="Main" class="hidden items-center justify-between gap-8 lg:flex">
+        <nav
+            aria-label="Main"
+            class="hidden items-center justify-between gap-8 lg:flex">
             {menus.map(item => (
                 <a
                     class="text-[13px] font-bold text-[#555555] transition-all hover:text-[#23a455]"
-                    href={item.url}
-                >
+                    href={item.url}>
                     {item.name}
                 </a>
             ))}
         </nav>
         <button
-            type="button"
-            class="cursor-pointer lg:hidden"
-            aria-label="Open menu"
             aria-controls="mobile-drawer"
             aria-expanded="false"
+            aria-label="Open menu"
+            class="cursor-pointer lg:hidden"
             data-drawer-toggle
-        >
-            <Icon name="mdi:menu" class="size-10" aria-hidden="true" />
+            type="button">
+            <Icon aria-hidden="true" class="size-10" name="mdi:menu" />
         </button>
     </header>
 </div>
 
 <div
-    id="mobile-drawer"
-    data-drawer
-    inert
     class="fixed top-0 right-0 z-50 h-full w-64 translate-x-full bg-white shadow-lg transition-transform duration-300 ease-in-out data-open:translate-x-0 lg:hidden"
->
+    data-drawer
+    id="mobile-drawer"
+    inert>
     <div class="p-4">
         <div class="flex justify-end">
-            <button type="button" class="cursor-pointer" aria-label="Close menu" data-drawer-toggle>
-                <Icon name="mdi:close" class="size-8" aria-hidden="true" />
+            <button
+                aria-label="Close menu"
+                class="cursor-pointer"
+                data-drawer-toggle
+                type="button">
+                <Icon aria-hidden="true" class="size-8" name="mdi:close" />
             </button>
         </div>
         <nav aria-label="Mobile" class="mt-8 flex flex-col gap-4">
             {menus.map(item => (
                 <a
                     class="text-[15px] font-bold text-[#555555] transition-all hover:text-[#23a455]"
-                    href={item.url}
                     data-drawer-toggle
-                >
+                    href={item.url}>
                     {item.name}
                 </a>
             ))}
@@ -78,13 +79,19 @@ const menus = [
     </div>
 </div>
 
-<div class="fixed inset-0 z-40 lg:hidden" hidden data-drawer-overlay data-drawer-toggle></div>
+<div
+    class="fixed inset-0 z-40 lg:hidden"
+    data-drawer-overlay
+    data-drawer-toggle
+    hidden></div>
 
 <script>
     const header = document.querySelector<HTMLElement>('[data-header]')
     const drawer = document.querySelector<HTMLElement>('[data-drawer]')
     const overlay = document.querySelector<HTMLElement>('[data-drawer-overlay]')
-    const opener = document.querySelector<HTMLElement>('header [data-drawer-toggle]')
+    const opener = document.querySelector<HTMLElement>(
+        'header [data-drawer-toggle]'
+    )
 
     const setDrawer = (open: boolean) => {
         if (!drawer || !overlay) return
@@ -95,7 +102,9 @@ const menus = [
     }
 
     for (const toggle of document.querySelectorAll('[data-drawer-toggle]')) {
-        toggle.addEventListener('click', () => setDrawer(!drawer?.hasAttribute('data-open')))
+        toggle.addEventListener('click', () =>
+            setDrawer(!drawer?.hasAttribute('data-open'))
+        )
     }
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') setDrawer(false)
@@ -113,6 +122,6 @@ const menus = [
             }
             lastScrollY = scrollY
         },
-        { passive: true },
+        { passive: true }
     )
 </script>
