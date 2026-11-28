@@ -64,3 +64,7 @@ Pushing to `main` runs the CI gate, builds the site and ships `dist/` to
 previous build if the site stops answering. Caddy serves the files from disk,
 so there is no container and nothing to restart. See
 `.github/workflows/deploy.yml`.
+
+## License
+
+MIT

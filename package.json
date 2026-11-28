@@ -1,6 +1,11 @@
 {
     "name": "yasin-rofcanin",
     "version": "0.1.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Jubstaaa/yasin-rofcanin.git"
+    },
     "private": true,
     "packageManager": "bun@1.4.4",
     "scripts": {
