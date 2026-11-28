@@ -1,53 +1,54 @@
 ---
 import { Icon } from 'astro-icon/components'
+
 import YoutubeEmbed from '@/components/youtube-embed.astro'
 import { imageUrl } from '@/lib/image-url'
 
 const socials = [
     {
+        class: 'bg-[#0077b5]',
         icon: 'fa-brands:linkedin',
         label: 'LinkedIn',
         url: 'https://uk.linkedin.com/in/yasin-rofcanin-19a05956',
-        class: 'bg-[#0077b5]',
     },
     {
+        class: 'bg-[#23a455]',
         icon: 'fa-solid:envelope',
         label: 'Email',
         url: 'mailto:Y.Rofcanin@bath.ac.uk',
-        class: 'bg-[#23a455]',
     },
     {
+        class: 'bg-[#818a91]',
         icon: 'fa-solid:university',
         label: 'University of Bath',
         url: 'mailto:Y.Rofcanin@bath.ac.uk',
-        class: 'bg-[#818a91]',
     },
 ]
 ---
 
 <section class="pt-32 pb-6" id="visitings">
     <div class="container mx-auto flex flex-col gap-14 px-5 lg:px-20">
-        <h2 class="text-center text-3xl font-semibold">Visitings Positions and Professorships</h2>
+        <h2 class="text-center text-3xl font-semibold">
+            Visitings Positions and Professorships
+        </h2>
         <div class="prose-sm w-full">
             <p>
                 <a
                     class="hover:text-[#23a455] transition-all"
-                    target="_blank"
                     href="https://www.iese.edu/faculty-research/research-centers/icwf-international-center-work-family/"
-                >
+                    target="_blank">
                     <strong>
                         <em>IESE Business School</em>
                     </strong>{' '}
                 </a>
-                (Barcelona, Spain): Visiting Professor and Member of International Centre of
-                Work-Family.
+                (Barcelona, Spain): Visiting Professor and Member of
+                International Centre of Work-Family.
             </p>
             <p>
                 <a
                     class="hover:text-[#23a455] transition-all"
-                    target="_blank"
                     href="https://bschool.nus.edu.sg/"
-                >
+                    target="_blank">
                     <strong>
                         <em>NUS Business School</em>
                     </strong>{' '}
@@ -57,14 +58,14 @@ const socials = [
             <p>
                 <a
                     class="hover:text-[#23a455] transition-all"
-                    target="_blank"
                     href="https://mgmt.bogazici.edu.tr/"
-                >
+                    target="_blank">
                     <strong>
                         <em>Bogazici University</em>
                     </strong>{' '}
                 </a>
-                (Istanbul, Turkey): Adjunct Professor at the Department of Management.
+                (Istanbul, Turkey): Adjunct Professor at the Department of
+                Management.
             </p>
         </div>
         <hr class="container mx-auto border-black" id="media" />
@@ -73,13 +74,13 @@ const socials = [
             <div class="flex flex-col gap-5">
                 <YoutubeEmbed id="bun72cIXHd0" />
                 <p>
-                    Here, my talk focuses on how companies and organisations can implement
-                    idiosyncratic deals in a fair and effective way. From{' '}
+                    Here, my talk focuses on how companies and organisations can
+                    implement idiosyncratic deals in a fair and effective way.
+                    From{' '}
                     <a
                         class="hover:text-[#23a455] transition-all"
-                        target="_blank"
                         href="https://researchportal.bath.ac.uk/en/publications/co-worker-reactions-to-i-deals-through-the-lens-of-social-compari"
-                    >
+                        target="_blank">
                         <em>
                             <strong>our&nbsp;published paper</strong>
                         </em>
@@ -97,21 +98,23 @@ const socials = [
             </div>
             <div class="flex flex-col gap-5">
                 <a
-                    href="https://x.com/UniofBath/status/1244618911636742145"
-                    target="_blank"
                     class="aspect-video w-full"
-                >
+                    href="https://x.com/UniofBath/status/1244618911636742145"
+                    target="_blank">
                     <img
-                        class="h-full w-full border border-black object-contain"
-                        src={imageUrl('blog-3.webp')}
                         alt="Short talk from the University of Bath on working from home"
-                        width="600"
+                        class="h-full w-full border border-black object-contain"
+                        decoding="async"
                         height="600"
                         loading="lazy"
-                        decoding="async"
+                        src={imageUrl('blog-3.webp')}
+                        width="600"
                     />
                 </a>
-                <p>A short talk on how to work from home and manage work-family under Covid-19.</p>
+                <p>
+                    A short talk on how to work from home and manage work-family
+                    under Covid-19.
+                </p>
             </div>
         </div>
         <hr class="container mx-auto border-black" id="contact-me" />
@@ -119,15 +122,18 @@ const socials = [
         <div class="flex justify-center gap-5">
             {socials.map(item => (
                 <a
-                    target="_blank"
-                    href={item.url}
                     aria-label={item.label}
                     class:list={[
                         'flex size-20 items-center justify-center rounded-full p-7 transition-all hover:scale-105 hover:opacity-90 lg:size-28',
                         item.class,
                     ]}
-                >
-                    <Icon name={item.icon} class="size-full text-white" aria-hidden="true" />
+                    href={item.url}
+                    target="_blank">
+                    <Icon
+                        aria-hidden="true"
+                        class="size-full text-white"
+                        name={item.icon}
+                    />
                 </a>
             ))}
         </div>
