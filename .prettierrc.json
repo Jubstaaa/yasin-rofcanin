@@ -11,14 +11,6 @@
             "options": {
                 "parser": "astro"
             }
-        },
-        {
-            "files": ".github/dependabot.yml",
-            "options": {
-                "tabWidth": 2,
-                "printWidth": 120,
-                "singleQuote": false
-            }
         }
     ],
     "tailwindStylesheet": "./src/styles/global.css"
