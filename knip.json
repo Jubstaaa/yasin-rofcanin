@@ -1,0 +1,9 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "ignoreDependencies": [
+        "@iconify-json/fa",
+        "@iconify-json/fa-brands",
+        "@iconify-json/fa-solid",
+        "@iconify-json/mdi"
+    ]
+}
