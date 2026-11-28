@@ -7,13 +7,20 @@ droplet rather than by a Node process.
 Not to be confused with `yasin-rofcanin-site`, the separate Next.js beta at
 `beta.yasinrofcanin.com`. The two stay independent.
 
-## Provenance
+## Getting started
 
-This repository was reconstructed on 2026-07-25. The site had been deployed to
-Vercel from the CLI and was never connected to git, so the source was pulled
-back out of the production deployment (`dpl_6x4tMan6Fr3JftyZqcoau8vKpUKV`)
-through the Vercel files API. The recovered tree was verified against the live
-page: identical visible text, to the character.
+```bash
+bun install
+bun run dev        # astro dev
+bun run build      # static site in dist/
+```
+
+## Development
+
+```bash
+bun run typecheck  # astro check
+bun run lint && bun run format:check && bun run test
+```
 
 ## Layout
 
@@ -51,17 +58,15 @@ To add or replace an image: convert it to webp, upload it under `images/` in
 that Space with `Cache-Control: public, max-age=31536000, immutable`, and
 reference it with `imageUrl("name.webp")`.
 
-## Develop
+## Provenance
 
-```bash
-bun install
-bun run dev        # astro dev
-bun run build      # static site in dist/
-bun run typecheck  # astro check
-bun run lint && bun run format:check && bun run test
-```
+This repository was reconstructed on 2026-07-25. The site had been deployed to
+Vercel from the CLI and was never connected to git, so the source was pulled
+back out of the production deployment (`dpl_6x4tMan6Fr3JftyZqcoau8vKpUKV`)
+through the Vercel files API. The recovered tree was verified against the live
+page: identical visible text, to the character.
 
-## Deploy
+## Deployment
 
 Pushing to `main` runs the CI gate, builds the site and ships `dist/` to
 `/opt/proxy/sites/yasinrofcanin` on the droplet with
@@ -72,4 +77,4 @@ so there is no container and nothing to restart. See
 
 ## License
 
-MIT
+[MIT](LICENSE)
