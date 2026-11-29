@@ -22,7 +22,7 @@ bun run typecheck  # astro check
 bun run lint && bun run format:check && bun run test
 ```
 
-## Layout
+### Layout
 
 ```
 src/pages/index.astro         the page: hero, then one component per section
