@@ -8,7 +8,7 @@ const menus = [
     { name: 'Publications', url: '#publications' },
     { name: 'Blog', url: '#blog' },
     { name: 'Invited Keynote Talks', url: '#invited-keynote-talks' },
-    { name: 'Editoral Roles', url: '#editoral-roles' },
+    { name: 'Editorial Roles', url: '#editorial-roles' },
     { name: 'Future of Work', url: '#future-of-work' },
     { name: 'Teachings', url: '#teachings' },
     { name: 'Visitings', url: '#visitings' },
@@ -33,7 +33,7 @@ const menus = [
             class="hidden items-center justify-between gap-8 lg:flex">
             {menus.map(item => (
                 <a
-                    class="text-[13px] font-bold text-[#555555] transition-all hover:text-[#23a455]"
+                    class="text-[13px] font-bold text-muted transition-all hover:text-accent"
                     href={item.url}>
                     {item.name}
                 </a>
@@ -69,7 +69,7 @@ const menus = [
         <nav aria-label="Mobile" class="mt-8 flex flex-col gap-4">
             {menus.map(item => (
                 <a
-                    class="text-[15px] font-bold text-[#555555] transition-all hover:text-[#23a455]"
+                    class="text-[15px] font-bold text-muted transition-all hover:text-accent"
                     data-drawer-toggle
                     href={item.url}>
                     {item.name}
