@@ -1,7 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
 
-import { imageUrl } from '@/lib/image-url'
+import logo from '@/assets/logo.webp'
 
 const menus = [
     { name: 'About Me', url: '#about-me' },
@@ -21,12 +22,13 @@ const menus = [
     class="fixed top-0 left-0 z-50 h-20 w-full bg-white shadow-md transition-transform duration-300 data-hidden:-translate-y-full"
     data-header>
     <header class="container mx-auto flex items-center justify-between px-4 py-2 lg:px-0">
-        <img
+        <Image
             alt="Yasin Rofcanin Logo"
             class="h-14 w-auto"
-            height="60"
-            src={imageUrl('logo.webp')}
-            width="200"
+            height={60}
+            loading="eager"
+            src={logo}
+            width={200}
         />
         <nav
             aria-label="Main"

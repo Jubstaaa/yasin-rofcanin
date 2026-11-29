@@ -1,6 +1,10 @@
 ---
+import type { ImageMetadata } from 'astro'
+
+import { Image } from 'astro:assets'
+
 interface Props {
-    images: string[]
+    images: ImageMetadata[]
 }
 
 const { images } = Astro.props
@@ -15,14 +19,14 @@ const { images } = Astro.props
         class="flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         data-slider>
         {images.map((src, index) => (
-            <img
+            <Image
                 alt={`Yasin Rofcanin, photograph ${index + 1} of ${images.length}`}
                 class="h-full w-full shrink-0 snap-center border border-black object-cover"
                 decoding="async"
-                height="500"
+                height={500}
                 loading="lazy"
                 src={src}
-                width="500"
+                width={500}
             />
         ))}
     </div>

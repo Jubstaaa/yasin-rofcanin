@@ -29,7 +29,7 @@ src/pages/index.astro         the page: hero, then one component per section
 src/components/sections/      the sections
 src/components/               parts used by more than one section (slider, accordion, ...)
 src/layouts/base-layout       <html>, head, fonts
-src/lib/image-url.ts          the CDN base, the one place it is written
+src/assets/                   the photographs, imported by the components
 src/lib/publications.ts       the publication groups rendered by the publications section
 src/styles/global.css         Tailwind theme: fonts and the colour tokens (accent, ink, line, muted, surface)
 tests/build-output.test.ts    builds the site and checks the real HTML
@@ -46,20 +46,13 @@ uses, so the build never pulls in the full Iconify catalogue.
 
 ## Images
 
-The photographs are **not in this repository**. They live in the `yasinrofcanin`
-DigitalOcean Space and are served from its CDN:
+The photographs live in `src/assets` and are imported by the components that
+show them. `astro:assets` (`Image`) emits them with hashed file names under
+`/_astro/`, so they deploy and roll back together with the site and the
+build needs no network.
 
-```
-https://yasinrofcanin.fra1.cdn.digitaloceanspaces.com/images/<name>.webp
-```
-
-The sources were converted to webp up front (583KB -> 429KB), so the site serves
-them untouched with plain `<img>` tags. Every reference goes through `imageUrl()`
-in `src/lib/image-url.ts`, so the CDN host appears exactly once.
-
-To add or replace an image: convert it to webp, upload it under `images/` in
-that Space with `Cache-Control: public, max-age=31536000, immutable`, and
-reference it with `imageUrl("name.webp")`.
+To add or replace an image: put the file in `src/assets`, import it where it
+is shown and render it with `Image`.
 
 ## Provenance
 

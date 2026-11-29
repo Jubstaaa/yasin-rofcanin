@@ -2,7 +2,6 @@ import tailwindcss from '@tailwindcss/vite'
 import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
 
-import { CDN_BASE_URL } from './src/lib/image-url'
 import { YOUTUBE_EMBED_ORIGIN, YOUTUBE_POSTER_ORIGIN } from './src/lib/youtube'
 
 export default defineConfig({
@@ -42,7 +41,7 @@ export default defineConfig({
         csp: {
             directives: [
                 "default-src 'self'",
-                `img-src 'self' data: ${CDN_BASE_URL} ${YOUTUBE_POSTER_ORIGIN}`,
+                `img-src 'self' data: ${YOUTUBE_POSTER_ORIGIN}`,
                 "font-src 'self'",
 
                 "connect-src 'self' https://cloudflareinsights.com",

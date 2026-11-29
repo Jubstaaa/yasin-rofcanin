@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { CDN_BASE_URL } from '@/lib/image-url'
 import { publicationGroups } from '@/lib/publications'
 import {
     YOUTUBE_EMBED_ORIGIN,
@@ -50,9 +49,12 @@ describe('built homepage', () => {
         expect(alts.every(alt => alt !== null)).toBe(true)
     })
 
-    test('serves images from the CDN and ships no runtime icon loader', async () => {
-        const sources = await collect('img:not([data-youtube] img)', 'src')
-        expect(sources.every(src => src?.startsWith(CDN_BASE_URL))).toBe(true)
+    test('serves images from the site itself and ships no runtime icon loader', async () => {
+        const sources = (await collect('img', 'src')).filter(
+            src => !src?.startsWith(YOUTUBE_POSTER_ORIGIN)
+        )
+        expect(sources.length).toBeGreaterThan(0)
+        expect(sources.every(src => src?.startsWith('/_astro/'))).toBe(true)
         expect(html).not.toContain('api.iconify.design')
     })
 

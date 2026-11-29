@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets'
+
+import hero from '@/assets/hero.webp'
 import Header from '@/components/header.astro'
 import AboutMe from '@/components/sections/about-me.astro'
 import Blog from '@/components/sections/blog.astro'
@@ -10,7 +13,6 @@ import Teachings from '@/components/sections/teachings.astro'
 import Visitings from '@/components/sections/visitings.astro'
 import ShapeWave from '@/components/shape-wave.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
-import { imageUrl } from '@/lib/image-url'
 ---
 
 <BaseLayout
@@ -18,13 +20,14 @@ import { imageUrl } from '@/lib/image-url'
     title="Yasin Rofcanin – Yasin Rofcanin Personal Homepage">
     <Header />
     <div class="relative mt-20 h-[600px] w-full overflow-hidden">
-        <img
+        <Image
             alt=""
             class="h-full w-full object-cover"
             fetchpriority="high"
-            height="600"
-            src={imageUrl('hero.webp')}
-            width="1920"
+            height={600}
+            loading="eager"
+            src={hero}
+            width={1920}
         />
         <div class="absolute right-0 bottom-0 p-3 text-end lg:p-12">
             <h1 class="font-secondary text-6xl text-surface lg:text-8xl">
