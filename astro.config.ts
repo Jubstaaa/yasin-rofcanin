@@ -41,7 +41,7 @@ export default defineConfig({
         csp: {
             directives: [
                 "default-src 'self'",
-                `img-src 'self' data: ${CDN_BASE_URL}`,
+                `img-src 'self' data: ${CDN_BASE_URL} https://i.ytimg.com`,
                 "font-src 'self'",
 
                 "connect-src 'self' https://cloudflareinsights.com",

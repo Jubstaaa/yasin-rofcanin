@@ -45,7 +45,7 @@ describe('built homepage', () => {
     })
 
     test('serves images from the CDN and ships no runtime icon loader', async () => {
-        const sources = await collect('img', 'src')
+        const sources = await collect('img:not([data-youtube] img)', 'src')
         expect(sources.every(src => src?.startsWith(CDN_BASE_URL))).toBe(true)
         expect(html).not.toContain('api.iconify.design')
     })
@@ -57,6 +57,18 @@ describe('built homepage', () => {
         const ids = await collect('[id]', 'id')
         expect(targets.length).toBeGreaterThan(0)
         for (const target of targets) expect(ids).toContain(target.slice(1))
+    })
+})
+
+describe('video facades', () => {
+    test('ship no iframe until a video is played', async () => {
+        expect(await collect('iframe', 'src')).toHaveLength(0)
+    })
+
+    test('label every video distinctly', async () => {
+        const labels = await collect('[data-youtube] a', 'aria-label')
+        expect(labels).toHaveLength(3)
+        expect(new Set(labels).size).toBe(3)
     })
 })
 
@@ -79,6 +91,7 @@ describe('content security policy', () => {
         )
         expect(policy).toContain("default-src 'self'")
         expect(policy).toContain('frame-src https://www.youtube-nocookie.com')
+        expect(policy).toContain('https://i.ytimg.com')
         expect(policy).toMatch(/script-src [^;]*'sha256-/)
         expect(policy).not.toContain("'unsafe-inline'")
     })
