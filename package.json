@@ -7,6 +7,9 @@
         "url": "git+https://github.com/Jubstaaa/yasin-rofcanin.git"
     },
     "private": true,
+    "engines": {
+        "node": ">=24"
+    },
     "packageManager": "bun@1.4.4",
     "scripts": {
         "dev": "astro dev",
@@ -20,7 +23,7 @@
         "audit": "bun audit --audit-level=high",
         "knip": "knip",
         "jscpd": "jscpd",
-        "depcruise": "depcruise src"
+        "depcruise": "depcruise --config .dependency-cruiser.ts src"
     },
     "dependencies": {
         "astro": "^7.4.13",
@@ -33,7 +36,7 @@
         "@iconify-json/fa-brands": "^1.2.2",
         "@iconify-json/fa-solid": "^1.2.2",
         "@iconify-json/mdi": "^1.2.3",
-        "@jubstaa/config": "^3.3.0",
+        "@jubstaa/config": "^3.5.0",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@types/bun": "^1.4.4",
