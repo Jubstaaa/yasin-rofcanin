@@ -1,8 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
 
+import blog3 from '@/assets/blog-3.webp'
 import YoutubeEmbed from '@/components/youtube-embed.astro'
-import { imageUrl } from '@/lib/image-url'
 
 const socials = [
     {
@@ -110,14 +111,12 @@ const socials = [
                     class="aspect-video w-full"
                     href="https://x.com/UniofBath/status/1244618911636742145"
                     target="_blank">
-                    <img
+                    <Image
                         alt="Short talk from the University of Bath on working from home"
                         class="h-full w-full border border-black object-contain"
                         decoding="async"
-                        height="600"
                         loading="lazy"
-                        src={imageUrl('blog-3.webp')}
-                        width="600"
+                        src={blog3}
                     />
                 </a>
                 <p>

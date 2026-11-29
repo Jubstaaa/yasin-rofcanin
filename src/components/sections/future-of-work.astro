@@ -1,6 +1,7 @@
 ---
+import work0 from '@/assets/future-our-work-0.webp'
+import work1 from '@/assets/future-our-work-1.webp'
 import Slider from '@/components/slider.astro'
-import { imageUrl } from '@/lib/image-url'
 ---
 
 <section class="py-32" id="future-of-work">
@@ -51,12 +52,7 @@ import { imageUrl } from '@/lib/image-url'
                     &gt;&gt; Click to see our website &lt;&lt;
                 </a>
             </div>
-            <Slider
-                images={[
-                    imageUrl('future-our-work-0.webp'),
-                    imageUrl('future-our-work-1.webp'),
-                ]}
-            />
+            <Slider images={[work0, work1]} />
         </div>
     </div>
 </section>

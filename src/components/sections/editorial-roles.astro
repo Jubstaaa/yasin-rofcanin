@@ -1,5 +1,7 @@
 ---
-import { imageUrl } from '@/lib/image-url'
+import { Image } from 'astro:assets'
+
+import humanRelations from '@/assets/human-relations.webp'
 ---
 
 <section class="py-32" id="editorial-roles">
@@ -56,14 +58,12 @@ import { imageUrl } from '@/lib/image-url'
                 class="flex w-72 items-center justify-center"
                 href="https://www.humanrelationsjournal.org/about/editorial-team/"
                 target="_blank">
-                <img
+                <Image
                     alt="Human Relations"
                     class="h-auto w-full border border-black object-contain transition-all hover:scale-110"
                     decoding="async"
-                    height="500"
                     loading="lazy"
-                    src={imageUrl('human-relations.webp')}
-                    width="500"
+                    src={humanRelations}
                 />
             </a>
         </div>

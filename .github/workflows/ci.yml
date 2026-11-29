@@ -37,7 +37,8 @@ jobs:
               run: |
                   test -s dist/index.html
                   test -n "$(find dist/_astro/fonts -name '*.woff2')"
-                  grep -q 'yasinrofcanin.fra1.cdn.digitaloceanspaces.com' dist/index.html
+                  test -n "$(find dist/_astro -name '*.webp')"
+                  ! grep -q 'digitaloceanspaces.com' dist/index.html
 
     check:
         needs: [gate, export]
