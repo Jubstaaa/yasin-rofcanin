@@ -4,6 +4,11 @@
 @theme inline {
     --font-sans: var(--font-quattrocento-sans);
     --font-secondary: var(--font-rancho);
+    --color-accent: #23a455;
+    --color-ink: #333333;
+    --color-line: #d4d4d4;
+    --color-muted: #555555;
+    --color-surface: #f3f3f3;
 }
 
 html {

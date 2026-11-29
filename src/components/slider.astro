@@ -11,39 +11,44 @@ const { images } = Astro.props
     href="https://www.linkedin.com/in/yasin-rofcanin-19a05956"
     rel="noopener"
     target="_blank">
-    <div class="swiper h-full w-full" data-slider>
-        <div class="swiper-wrapper">
-            {images.map((src, index) => (
-                <div class="swiper-slide">
-                    <img
-                        alt={`Slide ${index + 1} of ${images.length}`}
-                        class="h-full w-full border border-black object-cover"
-                        decoding="async"
-                        height="500"
-                        loading="lazy"
-                        src={src}
-                        width="500"
-                    />
-                </div>
-            ))}
-        </div>
+    <div
+        class="flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        data-slider>
+        {images.map((src, index) => (
+            <img
+                alt={`Yasin Rofcanin, photograph ${index + 1} of ${images.length}`}
+                class="h-full w-full shrink-0 snap-center border border-black object-cover"
+                decoding="async"
+                height="500"
+                loading="lazy"
+                src={src}
+                width="500"
+            />
+        ))}
     </div>
 </a>
 
 <script>
-    import 'swiper/css'
+    import { nextSlide } from '@/lib/next-slide'
 
-    import Swiper from 'swiper'
-    import { Autoplay } from 'swiper/modules'
+    const intervalMs = 3000
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
     for (const element of document.querySelectorAll<HTMLElement>(
         '[data-slider]'
     )) {
-        new Swiper(element, {
-            autoplay: true,
-            loop: true,
-            modules: [Autoplay],
-            slidesPerView: 1,
-        })
+        const count = element.children.length
+        if (count < 2 || reducedMotion) continue
+        setInterval(() => {
+            const index = nextSlide(
+                element.scrollLeft,
+                element.clientWidth,
+                count
+            )
+            element.scrollTo({
+                behavior: index === 0 ? 'instant' : 'smooth',
+                left: index * element.clientWidth,
+            })
+        }, intervalMs)
     }
 </script>

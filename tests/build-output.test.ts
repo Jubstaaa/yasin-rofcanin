@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { CDN_BASE_URL } from '@/lib/image-url'
+import { publicationGroups } from '@/lib/publications'
 
 let html = ''
 
@@ -68,6 +69,17 @@ describe('video facades', () => {
         const labels = await collect('[data-youtube] a', 'aria-label')
         expect(labels).toHaveLength(3)
         expect(new Set(labels).size).toBe(3)
+    })
+})
+
+describe('publications section', () => {
+    test('renders every publication of every group as a link', async () => {
+        const expected = publicationGroups.flatMap(group =>
+            group.publications.map(publication => publication.href)
+        )
+        const rendered = await collect('#publications li a', 'href')
+        expect(expected.length).toBeGreaterThan(0)
+        expect(rendered).toEqual(expected)
     })
 })
 

@@ -24,10 +24,15 @@ export default defineConfig({
     integrations: [
         icon({
             include: {
-                'fa': ['paper-plane', 'pencil'],
-                'fa-brands': ['linkedin'],
-                'fa-solid': ['envelope', 'university'],
-                'mdi': ['menu', 'close'],
+                mdi: [
+                    'close',
+                    'email',
+                    'linkedin',
+                    'menu',
+                    'pencil',
+                    'school',
+                    'send',
+                ],
             },
         }),
     ],
