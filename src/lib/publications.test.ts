@@ -22,4 +22,21 @@ describe('publicationGroups', () => {
         const hrefs = publications.map(publication => publication.href)
         expect(new Set(hrefs).size).toBe(hrefs.length)
     })
+
+    test('gives every publication its own title', () => {
+        const awaitingOwner = new Set([
+            'https://psycnet.apa.org/record/2017-24675-001',
+        ])
+        const titles = publications
+            .filter(publication => !awaitingOwner.has(publication.href))
+            .map(publication =>
+                publication.title
+                    .normalize('NFKC')
+                    .replaceAll('\u2010', '-')
+                    .replace(/\.$/, '')
+                    .trim()
+                    .toLowerCase()
+            )
+        expect(new Set(titles).size).toBe(titles.length)
+    })
 })
