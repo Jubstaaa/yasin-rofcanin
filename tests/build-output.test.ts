@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url'
 
 import { CDN_BASE_URL } from '@/lib/image-url'
 import { publicationGroups } from '@/lib/publications'
+import {
+    YOUTUBE_EMBED_ORIGIN,
+    YOUTUBE_POSTER_ORIGIN,
+    youtubeEmbedUrl,
+    youtubePosterUrl,
+} from '@/lib/youtube'
 
 let html = ''
 
@@ -90,9 +96,51 @@ describe('content security policy', () => {
             'content'
         )
         expect(policy).toContain("default-src 'self'")
-        expect(policy).toContain('frame-src https://www.youtube-nocookie.com')
-        expect(policy).toContain('https://i.ytimg.com')
+        expect(policy).toContain(`frame-src ${YOUTUBE_EMBED_ORIGIN}`)
+        expect(policy).toContain(YOUTUBE_POSTER_ORIGIN)
         expect(policy).toMatch(/script-src [^;]*'sha256-/)
         expect(policy).not.toContain("'unsafe-inline'")
+    })
+})
+
+describe('content security policy coverage', () => {
+    test('allows every external origin the page loads from', async () => {
+        const [content] = await collect(
+            'meta[http-equiv="content-security-policy"]',
+            'content'
+        )
+        const policy = content ?? ''
+        const directives = new Map(
+            policy
+                .split(';')
+                .map(part => part.trim().split(/\s+/))
+                .map(([name = '', ...sources]) => [name, sources] as const)
+        )
+        const allowed = (directive: string, url: string) => {
+            const sources =
+                directives.get(directive) ?? directives.get('default-src') ?? []
+            return sources.includes(new URL(url).origin)
+        }
+        const external = (values: (null | string)[]) =>
+            values.filter(
+                (value): value is string =>
+                    !!value && /^https?:\/\//.test(value)
+            )
+
+        const checks: [string, string, string][] = [
+            ['img-src', 'img', 'src'],
+            ['script-src', 'script', 'src'],
+            ['frame-src', 'iframe', 'src'],
+        ]
+        for (const [directive, selector, attribute] of checks)
+            for (const url of external(await collect(selector, attribute)))
+                expect([directive, url, allowed(directive, url)]).toEqual([
+                    directive,
+                    url,
+                    true,
+                ])
+
+        expect(allowed('img-src', youtubePosterUrl('id'))).toBe(true)
+        expect(allowed('frame-src', youtubeEmbedUrl('id'))).toBe(true)
     })
 })
