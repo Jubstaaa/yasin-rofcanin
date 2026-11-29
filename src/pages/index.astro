@@ -1,17 +1,16 @@
 ---
 import Header from '@/components/header.astro'
+import AboutMe from '@/components/sections/about-me.astro'
+import Blog from '@/components/sections/blog.astro'
+import EditorialRoles from '@/components/sections/editorial-roles.astro'
+import FutureOfWork from '@/components/sections/future-of-work.astro'
+import InvitedKeynoteTalks from '@/components/sections/invited-keynote-talks.astro'
+import Publications from '@/components/sections/publications.astro'
+import Teachings from '@/components/sections/teachings.astro'
+import Visitings from '@/components/sections/visitings.astro'
 import ShapeWave from '@/components/shape-wave.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
 import { imageUrl } from '@/lib/image-url'
-
-import AboutMe from './_sections/about-me.astro'
-import Blog from './_sections/blog.astro'
-import EditoralRoles from './_sections/editoral-roles.astro'
-import FutureOfWork from './_sections/future-of-work.astro'
-import InvitedKeynoteTalks from './_sections/invited-keynote-talks.astro'
-import Publications from './_sections/publications.astro'
-import Teachings from './_sections/teachings.astro'
-import Visitings from './_sections/visitings.astro'
 ---
 
 <BaseLayout
@@ -28,10 +27,10 @@ import Visitings from './_sections/visitings.astro'
             width="1920"
         />
         <div class="absolute right-0 bottom-0 p-3 text-end lg:p-12">
-            <h1 class="font-secondary text-6xl text-[#f3f3f3] lg:text-8xl">
+            <h1 class="font-secondary text-6xl text-surface lg:text-8xl">
                 Yasin Rofcanin
             </h1>
-            <p class="text-[15px] font-bold text-[#f3f3f3] lg:text-2xl">
+            <p class="text-[15px] font-bold text-surface lg:text-2xl">
                 Chair (Professor) in Organisational Psychology and Human
                 Resource Management
                 <br />
@@ -50,19 +49,19 @@ import Visitings from './_sections/visitings.astro'
         <AboutMe />
 
         <Publications />
-        <ShapeWave class="h-14 w-full fill-[#f3f3f3]" />
+        <ShapeWave class="h-14 w-full fill-surface" />
 
         <Blog />
 
         <InvitedKeynoteTalks />
 
-        <EditoralRoles />
+        <EditorialRoles />
         <hr class="container mx-auto border-black" />
 
         <FutureOfWork />
 
         <Teachings />
-        <ShapeWave class="h-14 w-full fill-[#f3f3f3]" />
+        <ShapeWave class="h-14 w-full fill-surface" />
 
         <Visitings />
     </main>
