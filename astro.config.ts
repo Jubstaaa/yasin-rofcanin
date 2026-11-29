@@ -3,6 +3,7 @@ import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
 
 import { CDN_BASE_URL } from './src/lib/image-url'
+import { YOUTUBE_EMBED_ORIGIN, YOUTUBE_POSTER_ORIGIN } from './src/lib/youtube'
 
 export default defineConfig({
     fonts: [
@@ -41,11 +42,11 @@ export default defineConfig({
         csp: {
             directives: [
                 "default-src 'self'",
-                `img-src 'self' data: ${CDN_BASE_URL} https://i.ytimg.com`,
+                `img-src 'self' data: ${CDN_BASE_URL} ${YOUTUBE_POSTER_ORIGIN}`,
                 "font-src 'self'",
 
                 "connect-src 'self' https://cloudflareinsights.com",
-                'frame-src https://www.youtube-nocookie.com',
+                `frame-src ${YOUTUBE_EMBED_ORIGIN}`,
                 "object-src 'none'",
                 "base-uri 'self'",
                 "form-action 'self'",
