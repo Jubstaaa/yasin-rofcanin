@@ -23,7 +23,8 @@
         "audit": "bun audit --audit-level=high",
         "knip": "knip",
         "jscpd": "jscpd",
-        "depcruise": "depcruise --config .dependency-cruiser.ts src"
+        "depcruise": "depcruise --config .dependency-cruiser.ts src",
+        "lighthouse": "lhci autorun"
     },
     "dependencies": {
         "astro": "^7.4.13",
@@ -33,6 +34,7 @@
         "@astrojs/check": "^0.9.12",
         "@iconify-json/mdi": "^1.2.3",
         "@jubstaa/config": "^3.11.0",
+        "@lhci/cli": "0.16.1",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@types/bun": "^1.4.4",

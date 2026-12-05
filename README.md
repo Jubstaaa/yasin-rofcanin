@@ -13,6 +13,7 @@ Not to be confused with `yasin-rofcanin-site`, the separate Next.js beta at
 bun install
 bun run dev        # astro dev
 bun run build      # static site in dist/
+bun run lighthouse # Lighthouse CI against dist/ (after a build)
 ```
 
 ## Development
@@ -70,6 +71,8 @@ Pushing to `main` runs the CI gate, builds the site and ships `dist/` to
 previous build if the site stops answering. Caddy serves the files from disk,
 so there is no container and nothing to restart. See
 `.github/workflows/deploy.yml`.
+
+Pull requests also run Lighthouse CI on the page (`lighthouserc.json`; fails below 0.9 for performance, 0.95 for accessibility and best practices, 1 for SEO) through the shared `lighthouse` workflow of deploy-actions.
 
 ## License
 
