@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@d26f52055a82da41ea5c64bc51e3c20e0189e25e # v3.1.4
         with:
             node-version-file: .node-version
             build: false
@@ -40,8 +40,14 @@ jobs:
                   test -n "$(find dist/_astro -name '*.webp')"
                   ! grep -q 'digitaloceanspaces.com' dist/index.html
 
+    lighthouse:
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@d26f52055a82da41ea5c64bc51e3c20e0189e25e # v3.1.4
+        with:
+            node-version-file: .node-version
+            output-path: dist
+
     check:
-        needs: [gate, export]
+        needs: [gate, export, lighthouse]
         if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
         timeout-minutes: 2
@@ -49,4 +55,5 @@ jobs:
             - env:
                   GATE_RESULT: ${{ needs.gate.result }}
                   EXPORT_RESULT: ${{ needs.export.result }}
-              run: test "$GATE_RESULT" = success && test "$EXPORT_RESULT" = success
+                  LIGHTHOUSE_RESULT: ${{ needs.lighthouse.result }}
+              run: test "$GATE_RESULT" = success && test "$EXPORT_RESULT" = success && test "$LIGHTHOUSE_RESULT" = success
