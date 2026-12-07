@@ -33,13 +33,13 @@ jobs:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
             - run: bun run build
-            - uses: Jubstaaa/deploy-actions/ssh@7db1778f94f7dda4ab76f8658bf06bb2e312a51f # v4.4.0
+            - uses: Jubstaaa/deploy-actions/ssh@b2bd7974efdc748974bf30f7d34f8ef394110e0b # v4.5.0
               with:
                   host: ${{ secrets.DO_HOST }}
                   user: ${{ secrets.DO_USER }}
                   key: ${{ secrets.DO_SSH_KEY }}
                   known-hosts: ${{ secrets.DO_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/static@7db1778f94f7dda4ab76f8658bf06bb2e312a51f # v4.4.0
+            - uses: Jubstaaa/deploy-actions/static@b2bd7974efdc748974bf30f7d34f8ef394110e0b # v4.5.0
               with:
                   source-dir: dist
                   health-url: https://yasinrofcanin.com/
