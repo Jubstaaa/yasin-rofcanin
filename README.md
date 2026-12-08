@@ -2,8 +2,6 @@
 
 Personal homepage for Yasin Rofcanin: a single-page Astro site shipped as a static build and served as plain files by the shared Caddy on the droplet.
 
-Not to be confused with `yasin-rofcanin-site`, the separate Next.js beta at `beta.yasinrofcanin.com`. The two stay independent.
-
 ## Architecture
 
 ```mermaid
