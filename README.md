@@ -42,7 +42,9 @@ docker compose run --rm dev bun run verify
 
 ## Deployment
 
-Pushing to `main` runs the quality gate, builds the site and ships `dist/` to `/opt/proxy/sites/yasinrofcanin` with the `static` action of [deploy-actions](https://github.com/Jubstaaa/deploy-actions): an atomic switch that goes back to the previous build if the site stops answering. Pull requests also run Lighthouse CI.
+The site ships as an image: the `Dockerfile` builds `dist/` with Bun and copies it into an unprivileged nginx (`nginx.conf`: hashed `/_astro/` cached for a year, HTML revalidated, `/404.html` for missing pages, `/up` for health checks). Pull requests build, scan, push and attest the image under its git tree hash; after the squash merge, the Deploy workflow verifies that image's provenance, tags it with the main commit SHA and deploys it with [Kamal 2](https://kamal-deploy.org) (`config/deploy.yml`) through the `image-tag` and `kamal` actions of [deploy-actions](https://github.com/Jubstaaa/deploy-actions). Kamal starts the new container next to the old one and moves kamal-proxy, behind the droplet's Caddy, once `/up` answers. Cloudflare caches the HTML at the edge until the next release: after a healthy deploy the `kamal` action purges `yasinrofcanin.com` (`CLOUDFLARE_PURGE_TOKEN` in the Production environment). Pull requests also run Lighthouse CI.
+
+To roll back, run the Deploy workflow with an older commit SHA on main as `image_tag`; its image must carry a provenance attestation from that commit.
 
 ## License
 
