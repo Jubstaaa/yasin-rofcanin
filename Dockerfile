@@ -13,4 +13,4 @@ RUN apk add --no-cache git \
     && install -d -o node -g node /app/node_modules
 USER node
 ENTRYPOINT ["sh", "-c", "bun install --frozen-lockfile && exec \"$@\"", "--"]
-CMD ["bun", "run", "dev", "--host", "0.0.0.0", "--port", "4321"]
+CMD ["bun", "run", "dev"]
