@@ -1,7 +1,6 @@
 import { build } from 'astro'
 import { beforeAll, describe, expect, test } from 'bun:test'
-import { mkdtempSync, readFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,12 +15,10 @@ import {
 let html = ''
 
 beforeAll(async () => {
-    const outDir = mkdtempSync(join(tmpdir(), 'astro-dist-'))
-    await build({
-        logLevel: 'error',
-        outDir: outDir,
-        root: fileURLToPath(new URL('..', import.meta.url)),
-    })
+    const root = fileURLToPath(new URL('..', import.meta.url))
+    const outDir = join(root, '.astro', 'test-dist')
+    rmSync(outDir, { force: true, recursive: true })
+    await build({ logLevel: 'error', outDir, root })
     html = readFileSync(join(outDir, 'index.html'), 'utf8')
 }, 120_000)
 
