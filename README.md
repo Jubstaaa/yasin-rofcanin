@@ -24,22 +24,23 @@ One page, the hero followed by one component per section, built to static files 
 
 ## Getting started
 
-```bash
-bun install
-bun run dev
+Requires Docker only.
+
+```sh
+docker compose up --watch
 ```
+
+This installs the dependencies inside the container and serves the site on http://localhost:4321 with hot reload; changing `package.json` or `bun.lock` restarts it. The first run also installs the lefthook `pre-push` hook, which runs `bun run verify` in the container before every push; if the hook is missing, write it with `docker compose run --rm dev bunx lefthook install`.
 
 To add or replace a photograph, put the file in `src/assets`, import it where it is shown and render it with `Image`.
 
 ## Development
 
-```bash
-bun run typecheck
-bun run lint && bun run format:check && bun run test
-bun run build && bun run lighthouse
+```sh
+docker compose run --rm dev bun run verify
 ```
 
-`tests/build-output.test.ts` builds the site and checks the real HTML.
+`verify` runs format check, lint, typecheck, test, knip, jscpd, depcruise and build, in the order of the CI quality gate. Each step is also its own script, for example `docker compose run --rm dev bun run lint`. `tests/build-output.test.ts` builds the site and checks the real HTML. Lighthouse needs a browser and runs in CI on pull requests.
 
 ## Deployment
 

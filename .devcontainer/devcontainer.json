@@ -1,0 +1,6 @@
+{
+    "name": "yasin-rofcanin",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "dev",
+    "workspaceFolder": "/app"
+}
