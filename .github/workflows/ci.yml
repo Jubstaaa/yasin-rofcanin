@@ -9,11 +9,11 @@ permissions:
 
 concurrency:
     group: ci-${{ github.ref }}-${{ github.workflow }}
-    cancel-in-progress: true
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             node-version-file: .node-version
             build: false
@@ -40,20 +40,44 @@ jobs:
                   test -n "$(find dist/_astro -name '*.webp')"
                   ! grep -q 'digitaloceanspaces.com' dist/index.html
 
-    lighthouse:
+    pages-changed:
         if: ${{ github.event_name == 'pull_request' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        permissions:
+            pull-requests: read
+        outputs:
+            pages: ${{ steps.filter.outputs.pages }}
+        steps:
+            - id: filter
+              uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+              with:
+                  filters: |
+                      pages:
+                        - src/**
+                        - public/**
+                        - astro.config.ts
+                        - tsconfig.json
+                        - package.json
+                        - bun.lock
+                        - lighthouserc.json
+                        - .github/workflows/ci.yml
+
+    lighthouse:
+        needs: pages-changed
+        if: ${{ needs.pages-changed.outputs.pages == 'true' }}
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             node-version-file: .node-version
-            output-path: dist
 
     visual:
         if: ${{ github.event_name == 'pull_request' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-visual.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
         with:
             node-version-file: .node-version
 
     image:
+        if: ${{ github.event_name == 'pull_request' }}
         runs-on: ubuntu-latest
         timeout-minutes: 20
         permissions:
@@ -63,7 +87,7 @@ jobs:
             attestations: write
         env:
             IMAGE: ghcr.io/jubstaaa/yasin-rofcanin
-            PUSH: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+            PUSH: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -75,8 +99,8 @@ jobs:
                   username: ${{ github.actor }}
                   password: ${{ secrets.GITHUB_TOKEN }}
             - id: tree
-              if: github.event_name == 'pull_request' && env.PUSH == 'true'
-              uses: Jubstaaa/deploy-actions/image-tag@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+              if: env.PUSH == 'true'
+              uses: Jubstaaa/deploy-actions/image-tag@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
               with:
                   image: ${{ env.IMAGE }}
               env:
@@ -94,9 +118,8 @@ jobs:
                   load: true
                   tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
                   cache-from: type=gha
-                  cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max' || '' }}
             - if: steps.tree.outputs.found != 'true'
-              uses: Jubstaaa/deploy-actions/image-scan@d78fde23767911d024976120dd3a8f32ef29d64a # v6.0.0
+              uses: Jubstaaa/deploy-actions/image-scan@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
               with:
                   image: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
             - id: push
@@ -115,11 +138,11 @@ jobs:
 
     check:
         if: always()
-        needs: [gate, export, image, lighthouse, visual]
+        needs: [gate, export, image, pages-changed, lighthouse, visual]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
             - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
               with:
-                  allowed-skips: lighthouse, visual
+                  allowed-skips: image, pages-changed, lighthouse, visual
                   jobs: ${{ toJSON(needs) }}
