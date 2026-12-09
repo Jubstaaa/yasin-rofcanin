@@ -73,12 +73,13 @@ jobs:
     smoke:
         needs: pages-changed
         if: ${{ needs.pages-changed.outputs.pages == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@cf28cbcfc56b2c683761e05ab93b3cd61cc1f3a4 # v6.2.0
         with:
             node-version-file: .node-version
             build-script: build
-            start-command: bun run preview --port 3000
-            base-urls: http://localhost:3000
+            start-command: bun run preview --port 3001
+            start-url: http://localhost:3001
+            base-urls: https://localhost:3000
 
     image:
         if: ${{ github.event_name == 'pull_request' }}
