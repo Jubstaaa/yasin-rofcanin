@@ -77,6 +77,16 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
         expect(policy).not.toContain("'unsafe-inline'")
     })
 
+    test('has a share image that is built', async () => {
+        const [image] = await collect(
+            href,
+            'meta[property="og:image"]',
+            'content'
+        )
+        const path = new URL(image ?? '').pathname
+        expect(existsSync(join(outDir, path))).toBe(true)
+    })
+
     test('carries no prototype notes', () => {
         expect(html.get(href)).not.toMatch(/prototype|before (public )?launch/i)
     })
@@ -96,5 +106,29 @@ describe('research page', () => {
 describe('not found page', () => {
     test('is built where nginx looks for it', () => {
         expect(existsSync(join(outDir, '404.html'))).toBe(true)
+    })
+})
+
+describe('crawler files', () => {
+    test('the sitemap lists every page and nothing else', () => {
+        const sitemap = readFileSync(join(outDir, 'sitemap-0.xml'), 'utf8')
+        const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+            match => new URL(match[1] ?? '').pathname
+        )
+        expect(urls.toSorted()).toEqual(pages.map(page => page.href).toSorted())
+    })
+
+    test('robots.txt points at the sitemap index that is built', () => {
+        const robots = readFileSync(join(outDir, 'robots.txt'), 'utf8')
+        const [, url] = /^Sitemap: (.+)$/m.exec(robots) ?? []
+        expect(existsSync(join(outDir, new URL(url ?? '').pathname))).toBe(true)
+    })
+
+    test('the manifest names icons that exist', () => {
+        const manifest = JSON.parse(
+            readFileSync(join(outDir, 'manifest.webmanifest'), 'utf8')
+        ) as { icons: { src: string }[] }
+        for (const icon of manifest.icons)
+            expect(existsSync(join(outDir, icon.src))).toBe(true)
     })
 })

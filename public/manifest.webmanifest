@@ -1,0 +1,13 @@
+{
+    "name": "Professor Yasin Rofcanin",
+    "short_name": "Yasin Rofcanin",
+    "description": "Academic research into human flourishing, proactive work design and work–family life.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f5f1e9",
+    "theme_color": "#202d36",
+    "icons": [
+        { "src": "/favicon.png", "sizes": "192x192", "type": "image/png" }
+    ]
+}

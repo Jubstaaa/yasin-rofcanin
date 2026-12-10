@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
@@ -19,7 +20,7 @@ export default defineConfig({
             weights: [400, 700],
         },
     ],
-    integrations: [icon({ include: { mdi: ['close', 'menu'] } })],
+    integrations: [icon({ include: { mdi: ['close', 'menu'] } }), sitemap()],
     security: {
         csp: {
             directives: [
