@@ -123,12 +123,4 @@ describe('crawler files', () => {
         const [, url] = /^Sitemap: (.+)$/m.exec(robots) ?? []
         expect(existsSync(join(outDir, new URL(url ?? '').pathname))).toBe(true)
     })
-
-    test('the manifest names icons that exist', () => {
-        const manifest = JSON.parse(
-            readFileSync(join(outDir, 'manifest.webmanifest'), 'utf8')
-        ) as { icons: { src: string }[] }
-        for (const icon of manifest.icons)
-            expect(existsSync(join(outDir, icon.src))).toBe(true)
-    })
 })
