@@ -28,6 +28,7 @@
         "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise && bun run build"
     },
     "dependencies": {
+        "@astrojs/sitemap": "^3.7.7",
         "astro": "^7.4.13",
         "astro-icon": "^1.2.0"
     },

@@ -1,8 +1,9 @@
 ---
 import '@/styles/global.css'
 
-import { Font } from 'astro:assets'
+import { Font, getImage } from 'astro:assets'
 
+import hero from '@/assets/hero-waterfront.webp'
 import ContactCta from '@/components/contact-cta.astro'
 import SiteFooter from '@/components/site-footer.astro'
 import SiteHeader from '@/components/site-header.astro'
@@ -16,9 +17,17 @@ interface Props {
 const { cta = true, description, title } = Astro.props
 const fullTitle = `${title} | Professor Yasin Rofcanin`
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const share = await getImage({
+    fit: 'cover',
+    format: 'jpeg',
+    height: 603,
+    src: hero,
+    width: 1152,
+})
+const shareUrl = new URL(share.src, Astro.site)
 ---
 
-<html lang="en">
+<html lang="en-GB">
     <head>
         <meta charset="utf-8" />
         <meta content="width=device-width, initial-scale=1" name="viewport" />
@@ -30,7 +39,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
         <meta content={description} property="og:description" />
         <meta content="website" property="og:type" />
         <meta content={canonical} property="og:url" />
+        <meta content="Professor Yasin Rofcanin" property="og:site_name" />
+        <meta content="en_GB" property="og:locale" />
+        <meta content={shareUrl} property="og:image" />
+        <meta
+            content={String(share.attributes.width)}
+            property="og:image:width"
+        />
+        <meta
+            content={String(share.attributes.height)}
+            property="og:image:height"
+        />
+        <meta
+            content="Yasin Rofcanin in a navy suit by the waterfront"
+            property="og:image:alt"
+        />
+        <meta content="summary_large_image" name="twitter:card" />
         <link href="/favicon.png" rel="icon" type="image/png" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+        <link href="/manifest.webmanifest" rel="manifest" />
+        <link href="/sitemap-index.xml" rel="sitemap" />
+        <slot name="head" />
         <Font cssVariable="--font-gelasio" preload />
         <Font cssVariable="--font-arimo" preload />
     </head>

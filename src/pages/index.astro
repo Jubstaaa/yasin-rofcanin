@@ -9,6 +9,22 @@ import Button from '@/components/button.astro'
 import SectionHead from '@/components/section-head.astro'
 import Tile from '@/components/tile.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
+import { email, researchPortal } from '@/lib/navigation'
+
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    'email': `mailto:${email}`,
+    'jobTitle':
+        'Professor of Organisational Psychology & Human Resource Management',
+    'name': 'Yasin Rofcanin',
+    'sameAs': [researchPortal],
+    'url': Astro.site,
+    'worksFor': {
+        '@type': 'CollegeOrUniversity',
+        'name': 'University of Bath',
+    },
+}
 
 const moments = [
     {
@@ -32,6 +48,12 @@ const moments = [
 <BaseLayout
     description="Professor Yasin Rofcanin — academic research into human flourishing, proactive work design and work–family life."
     title="The Future of Work Is Fundamentally Human">
+    <script
+        is:inline
+        set:html={JSON.stringify(person)}
+        slot="head"
+        type="application/ld+json"
+    />
     <div class="wrap flex flex-col-reverse sm:grid sm:min-h-145 sm:grid-cols-2 lg:min-h-170 lg:grid-cols-[1fr_0.9fr]">
         <div class="flex flex-col justify-center pt-14 pb-17.5 sm:py-15 sm:pr-9 lg:py-27.5 lg:pr-15">
             <p class="eyebrow mb-0">
