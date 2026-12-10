@@ -1,0 +1,19 @@
+---
+interface Props {
+    crumb: string
+    lede: string
+    title: string
+}
+
+const { crumb, lede, title } = Astro.props
+---
+
+<section class="border-b border-rule py-16 sm:pt-25 sm:pb-21">
+    <div class="wrap">
+        <p class="mb-0 text-[11px] tracking-[0.18em] text-slate uppercase">
+            {crumb}
+        </p>
+        <h1 class="max-w-[1000px]">{title}</h1>
+        <p class="lede max-w-[790px]">{lede}</p>
+    </div>
+</section>

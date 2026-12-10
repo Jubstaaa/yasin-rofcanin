@@ -1,0 +1,56 @@
+---
+import PageHero from '@/components/page-hero.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+
+const essays = [
+    {
+        summary:
+            'Why the quality of working life should be assessed alongside our experiences of family, community and leisure.',
+        theme: 'Work & life',
+        title: 'Work is part of life, not apart from it',
+    },
+    {
+        summary:
+            'Looking beyond performance metrics to examine the conditions under which people grow and connect.',
+        theme: 'Wellbeing',
+        title: 'What does it really mean to flourish?',
+    },
+    {
+        summary:
+            'Questions about human agency, organisational design and the experience of technological change.',
+        theme: 'Future of work',
+        title: 'Keeping the human in AI-enabled work',
+    },
+    {
+        summary:
+            'On collaboration, constructive editorial feedback and helping good ideas become stronger research.',
+        theme: 'Research craft',
+        title: 'The value of scholarly conversations',
+    },
+]
+---
+
+<BaseLayout
+    description="Short reflections by Professor Yasin Rofcanin connecting research to the everyday experience of living and working."
+    title="Perspectives">
+    <PageHero
+        crumb="05 / Perspectives"
+        lede="A place for thoughtful short reflections that connect academic research to the everyday experience of living and working."
+        title="Notes on work, people and life."
+    />
+
+    <section class="section">
+        <div class="wrap">
+            <p class="eyebrow">Forthcoming essays</p>
+            <div class="grid gap-5 md:grid-cols-2">
+                {essays.map(essay => (
+                    <article class="border border-rule bg-paper p-9.5">
+                        <p class="eyebrow mb-0">{essay.theme}</p>
+                        <h3>{essay.title}</h3>
+                        <p>{essay.summary}</p>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>

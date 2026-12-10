@@ -1,16 +1,73 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 @theme inline {
-    --font-sans: var(--font-quattrocento-sans);
-    --font-secondary: var(--font-rancho);
-    --color-accent: #23a455;
-    --color-ink: #333333;
-    --color-line: #d4d4d4;
-    --color-muted: #555555;
-    --color-surface: #f3f3f3;
+    --font-serif: var(--font-gelasio), Georgia, 'Times New Roman', serif;
+    --font-sans: var(--font-arimo), Arial, Helvetica, sans-serif;
+    --color-ivory: #f5f1e9;
+    --color-paper: #fcfaf5;
+    --color-navy: #202d36;
+    --color-navy-deep: #182630;
+    --color-gold: #a08259;
+    --color-gold-light: #c6a879;
+    --color-sand: #e8e0d3;
+    --color-sand-deep: #e7ddcd;
+    --color-slate: #626b6e;
+    --color-rule: #dcd5c9;
 }
 
-html {
-    @apply scroll-smooth;
+@layer base {
+    html {
+        @apply scroll-smooth motion-reduce:scroll-auto;
+    }
+
+    body {
+        @apply bg-ivory font-sans text-base/[1.72] text-navy;
+    }
+
+    h1,
+    h2,
+    h3,
+    blockquote {
+        @apply font-serif font-normal tracking-[-0.035em];
+    }
+
+    h1 {
+        @apply mt-4.5 mb-6.5 text-[clamp(46px,6vw,91px)] leading-[1.09];
+    }
+
+    h2 {
+        @apply mt-4 mb-6.5 text-[clamp(35px,4.2vw,60px)] leading-[1.14];
+    }
+
+    h3 {
+        @apply my-3 text-[clamp(23px,2.4vw,33px)] leading-[1.3];
+    }
+
+    p {
+        @apply mb-5;
+    }
+
+    a:hover {
+        @apply text-[#8c6a3f];
+    }
+
+    :focus-visible {
+        @apply outline-3 outline-offset-3 outline-gold;
+    }
+}
+
+@utility wrap {
+    @apply mx-auto max-w-[1290px] px-6.5 md:px-12;
+}
+
+@utility section {
+    @apply py-17.5 sm:py-25;
+}
+
+@utility eyebrow {
+    @apply text-[11px] font-bold tracking-[0.2em] text-gold uppercase;
+}
+
+@utility lede {
+    @apply text-xl/[1.75] text-[#566165];
 }

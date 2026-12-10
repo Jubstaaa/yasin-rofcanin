@@ -36,7 +36,6 @@
         "@iconify-json/mdi": "^1.2.3",
         "@jubstaa/config": "^3.11.0",
         "@lhci/cli": "0.16.1",
-        "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@types/bun": "^1.4.4",
         "dependency-cruiser": "^18.8.0",

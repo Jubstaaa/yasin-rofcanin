@@ -1,74 +1,143 @@
-export interface PublicationGroup {
-    intro: string
-    publications: Publication[]
-    title: string
-}
+import { researchPortal } from '@/lib/navigation'
 
-interface Publication {
-    details: string
+export const themes = [
+    'Future of work',
+    'Proactive work & leadership',
+    'Work–family',
+] as const
+
+export interface Publication {
+    authors: string
     href: string
+    theme: Theme
     title: string
+    venue: string
+    year: number
 }
 
-export const publicationGroups: PublicationGroup[] = [
+type Theme = (typeof themes)[number]
+
+export const publications: Publication[] = [
     {
-        intro: 'I explore and address questions on how work-family enrichment is achieved, how employees can avoid conflict and what are best possible solutions to ensure motivated employees across domains. Our research develops interesting concepts such as “family crafting”, “integration”, “segmentation” and “relational crafting”.',
-        publications: [
-            {
-                details:
-                    'Jakob Stollberger, Mireia Las Heras, Yasin Rofcanin, Maria Jose Bosch Kreis – Journal of Vocational Behavior – February 2019',
-                href: 'https://www.sciencedirect.com/science/article/pii/S0001879119300375',
-                title: 'Serving followers and family? A trickle-down model of how servant leadership shapes employee work performance',
-            },
-            {
-                details:
-                    'Yasin Rofcanin, Mireia Las Heras , Arnold B Bakker – Journal of occupational Health Psychology – April 2016',
-                href: 'https://pubmed.ncbi.nlm.nih.gov/27101338/',
-                title: 'Family supportive supervisor behaviors and organizational culture: Effects on work engagement and performance',
-            },
-        ],
-        title: 'Work - Family Boundary Management',
+        authors:
+            'Wang, S., Rofcanin, Y., Las Heras, M., Scharp, Y., Bakker, A., Ererdi, C. & Bosch, M. J.',
+        href: researchPortal,
+        theme: 'Work–family',
+        title: 'From playful work design to playful family design: How personality and compassionate love shape playfulness across domains',
+        venue: 'Applied Psychology: An International Review',
+        year: 2026,
     },
     {
-        intro: 'How can employees be proactive? What is the role of managers and organizations? Are proactive work behaviours good or bad? In my recent papers, I develop and implement these ideas.',
-        publications: [
-            {
-                details:
-                    'Yasin Rofcanin, Arnold Bakker, Aykut Berber, Ismail Golgeci, Mireia Las Heras – Human Relations – April 2019',
-                href: 'https://journals.sagepub.com/doi/10.1177/0018726718779121',
-                title: 'Relational job crafting: Exploring the role of employee motives with a weekly diary study',
-            },
-            {
-                details:
-                    'Ciara M. Kelly, Yasin Rofcanin, Mireia Las Heras, Chidiebere Ogbonnaya, Elise Marescaux, María José Bosch – Journal of Vocational Behavior – April 2020',
-                href: 'https://www.sciencedirect.com/science/article/pii/S0001879119301472',
-                title: 'Seeking an “i-deal” balance: Schedule-flexibility i-deals as mediating mechanisms between supervisor emotional support and employee work and home performance',
-            },
-            {
-                details:
-                    'Yasin Rofcanin, Mireia Las Heras, P. Matthijs Bal, Jakob Stollberger – Journal of Organisational Behaivour – October 2017',
-                href: 'https://researchportal.bath.ac.uk/en/publications/how-do-flexibility-i-deals-relate-to-work-performance-exploring-t',
-                title: 'How do flexibility i-deals relate to work performance? Exploring the roles of family performance and organizational context',
-            },
-        ],
-        title: 'Proactive Work Behaviours',
+        authors:
+            'Jiang, Y., Pan, Y., Rofcanin, Y., Shang, Y., Las Heras, M. & Russo, M.',
+        href: 'https://doi.org/10.1002/job.70107',
+        theme: 'Work–family',
+        title: 'Support at Work, Capitalization at Home: The Interpersonal Effects of Family-Supportive Supervisor Behaviors',
+        venue: 'Journal of Organizational Behavior',
+        year: 2026,
     },
     {
-        intro: 'Every employee is unique and has certain work needs and preferences. I develop and explore the idea of differentiating human resource practices for organizations.',
-        publications: [
-            {
-                details:
-                    'Yasin Rofcanin, Aykut Berber, Elise Marescaux, Matthjis Bal, Farooq Mughal, Mine Afacan Findikli – Human Resource Management Journal – December 2018',
-                href: 'https://psycnet.apa.org/record/2017-24675-001',
-                title: 'How do flexibility i‐deals relate to work performance? Exploring the roles of family performance and organizational context.',
-            },
-            {
-                details:
-                    'Elise Marescaux, Yasin Rofcanin, Mireia Las Heras – Academy of Management Best Paper Proceedings – July 2018',
-                href: 'https://journals.aom.org/doi/10.5465/AMBPP.2018.38',
-                title: 'Seeing Eye to Eye on Family Supportive Supervisor Behaviors: The Impact on Employee Outcomes',
-            },
-        ],
-        title: 'Individualization of HRM Practices',
+        authors: 'Rofcanin, Y., Las Heras, M., Bosch, M. J. & Ererdi, C.',
+        href: 'https://doi.org/10.1177/23409444261416543',
+        theme: 'Work–family',
+        title: 'What Happens at Home Stays at Home: Dynamics of Work–Family Processes in Remote Work Settings',
+        venue: 'BRQ Business Research Quarterly',
+        year: 2026,
+    },
+    {
+        authors: 'Patel, P., Rofcanin, Y., Kamasak, R. & Belitski, M.',
+        href: 'https://doi.org/10.1002/hrm.70099',
+        theme: 'Future of work',
+        title: 'The Alignment Paradox: A Theory of AI-Driven Misalignment in HR Systems',
+        venue: 'Human Resource Management',
+        year: 2026,
+    },
+    {
+        authors: 'Patel, P. C., Rofcanin, Y., Kamasak, R. & Belitski, M.',
+        href: 'https://doi.org/10.1111/1748-8583.70053',
+        theme: 'Future of work',
+        title: 'Visibility by Design: How HRM Architectural Choices Shape Workplace Relationships in Digitally Surveilled Environments',
+        venue: 'Human Resource Management Journal',
+        year: 2026,
+    },
+    {
+        authors: 'Patel, P. C., Rofcanin, Y., Kamasak, R. & Belitski, M.',
+        href: 'https://doi.org/10.1111/joop.70149',
+        theme: 'Future of work',
+        title: 'Well-being labour: How surveillance architecture converts organizational well-being programmes into a source of harm',
+        venue: 'Journal of Occupational and Organizational Psychology',
+        year: 2026,
+    },
+    {
+        authors:
+            'Schilpzand, P., Nerona, R., Li, Y., Restubog, S. L. D. & Rofcanin, Y.',
+        href: 'https://doi.org/10.1016/j.leaqua.2025.101930',
+        theme: 'Proactive work & leadership',
+        title: 'Leadership in Layers: An Integrative Review on Skip-level Leadership and an Agenda for Future Research',
+        venue: 'The Leadership Quarterly',
+        year: 2026,
+    },
+    {
+        authors:
+            'Usman, M., Garavan, T., Rofcanin, Y., Akhtar, M. W. & Wang, S.',
+        href: 'https://doi.org/10.1080/09585192.2026.2626341',
+        theme: 'Proactive work & leadership',
+        title: 'Responsible Leadership and Front-Line Employees’ Career Commitment: The Roles of Status Striving and Perceptions of Developmental HRM Practices',
+        venue: 'The International Journal of Human Resource Management',
+        year: 2026,
+    },
+    {
+        authors: 'Rofcanin, Y. & Budhwar, P.',
+        href: 'https://doi.org/10.1111/1748-8583.70011',
+        theme: 'Future of work',
+        title: 'Reinvigorating the Micro Foundations of Human Resource Management (HRM): A Narrative Review',
+        venue: 'Human Resource Management Journal · Editorial',
+        year: 2026,
+    },
+    {
+        authors: 'Rofcanin, Y., Laker, B., Ogbonnaya, C. & Kamasak, R.',
+        href: 'https://doi.org/10.63383/GqvN6120',
+        theme: 'Proactive work & leadership',
+        title: 'What It Takes to Lead Your Team Through Turbulence',
+        venue: 'MIT Sloan Management Review',
+        year: 2025,
     },
 ]
+
+export interface PublicationFilter {
+    query: string
+    theme: string
+    year: string
+}
+
+export function countLabel(count: number): string {
+    return `${String(count)} selected record${count === 1 ? '' : 's'}`
+}
+
+export function matches(
+    record: { text: string; theme: string; year: string },
+    filter: PublicationFilter
+): boolean {
+    const query = normalize(filter.query.trim())
+    return (
+        (!query || record.text.includes(query)) &&
+        (!filter.year || record.year === filter.year) &&
+        (!filter.theme || record.theme === filter.theme)
+    )
+}
+
+export function searchText(publication: Publication): string {
+    return normalize(
+        [
+            publication.title,
+            publication.authors,
+            publication.venue,
+            publication.theme,
+            String(publication.year),
+        ].join(' ')
+    )
+}
+
+function normalize(text: string): string {
+    return text.toLowerCase().normalize('NFD').replaceAll(/\p{M}/gu, '')
+}

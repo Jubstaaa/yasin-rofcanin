@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets'
+
+import editorialTalk from '@/assets/editorial-talk.webp'
+import FeatureItem from '@/components/feature-item.astro'
+import PageHero from '@/components/page-hero.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout
+    description="Academic leadership, editorial work and international engagement of Professor Yasin Rofcanin, Co-Director of the Future of Work Research Centre at the University of Bath."
+    title="Leadership">
+    <PageHero
+        crumb="03 / Leadership"
+        lede="Academic leadership, editorial responsibility and international engagement are ways of strengthening scholarly communities — not simply professional titles."
+        title="Ideas grow through people and collaboration."
+    />
+
+    <section class="section">
+        <div class="wrap grid items-center gap-15 md:grid-cols-2">
+            <div>
+                <p class="eyebrow mb-0">Academic community</p>
+                <h2>Creating space for ideas.</h2>
+                <p class="lede">
+                    Leadership matters when it helps others do their best
+                    thinking and encourages generous, rigorous conversations.
+                </p>
+                <p>
+                    As Co-Director of the Future of Work Research Centre at the
+                    University of Bath, alongside Mariachiara Barzotto, I
+                    support interdisciplinary work exploring how technology,
+                    leadership and changing employment practices shape
+                    organisations and society.
+                </p>
+                <p>
+                    As Associate Editor of <em>Human Relations</em>, I value the
+                    opportunity to develop scholarly ideas and advance important
+                    conversations about organisations and the experience of
+                    work.
+                </p>
+            </div>
+            <Image
+                alt="Yasin Rofcanin presenting at an academic workshop"
+                class="h-90 w-full object-cover sm:h-137.5"
+                sizes="(min-width: 1290px) 600px, (min-width: 768px) 50vw, 100vw"
+                src={editorialTalk}
+                widths={[600, 1050]}
+            />
+        </div>
+    </section>
+
+    <section class="section border-y border-rule bg-paper">
+        <div class="wrap">
+            <p class="eyebrow mb-0">Engagement and service</p>
+            <h2>Where scholarship meets community.</h2>
+            <div class="grid gap-x-15 gap-y-5 md:grid-cols-2">
+                <FeatureItem
+                    meta="Research leadership"
+                    title="Future of Work Research Centre">
+                    Co-Director, University of Bath. Working with colleagues on
+                    interdisciplinary research, seminars and external
+                    engagement.
+                </FeatureItem>
+                <FeatureItem
+                    meta="Scholarly publishing"
+                    title="Human Relations">
+                    Associate Editor, contributing to rigorous evaluation and
+                    development of organisational scholarship.
+                </FeatureItem>
+                <FeatureItem
+                    meta="International networks"
+                    title="Research across institutions">
+                    Academic collaborations and affiliations involving
+                    institutions including IESE Business School, Boğaziçi
+                    University and Sabancı University.
+                </FeatureItem>
+                <FeatureItem
+                    meta="Academic development"
+                    title="Mentorship and editorial workshops">
+                    Working with doctoral researchers and peers on methods,
+                    scholarly writing and publication development.
+                </FeatureItem>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import Button from '@/components/button.astro'
+import FeatureItem from '@/components/feature-item.astro'
+import PageHero from '@/components/page-hero.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import { email, researchPortal } from '@/lib/navigation'
+---
+
+<BaseLayout
+    cta={false}
+    description="Contact Professor Yasin Rofcanin about research collaboration, speaking invitations and scholarly exchange."
+    title="Contact">
+    <PageHero
+        crumb="06 / Contact"
+        lede="I welcome research collaboration, academic invitations, speaking opportunities and thoughtful scholarly exchange."
+        title="Let’s begin a conversation."
+    />
+
+    <section class="section">
+        <div class="wrap grid gap-7.5 md:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+            <div>
+                <p class="eyebrow mb-0">Get in touch</p>
+                <h2>Connecting around ideas.</h2>
+                <p class="lede">
+                    The best collaborations begin with a shared curiosity.
+                </p>
+                <p>
+                    For all enquiries, please use my University of Bath email
+                    address. I aim to respond as other commitments allow.
+                </p>
+                <Button href={`mailto:${email}?subject=Website%20enquiry`}>
+                    Email Yasin ↗
+                </Button>
+            </div>
+            <div>
+                <FeatureItem
+                    meta="Research & collaboration"
+                    title="Academic partnerships">
+                    Research on work design, wellbeing, work–family dynamics,
+                    HRM and the future of work.
+                </FeatureItem>
+                <FeatureItem meta="Invitations" title="Speaking & workshops">
+                    Invited seminars, conference discussions and research
+                    development sessions.
+                </FeatureItem>
+                <FeatureItem
+                    meta="Institutional profile"
+                    title="University of Bath">
+                    <a
+                        class="border-b border-gold"
+                        href={researchPortal}
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        Research portal and institutional contact ↗
+                    </a>
+                </FeatureItem>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

@@ -1,71 +1,196 @@
 ---
 import { Image } from 'astro:assets'
 
-import hero from '@/assets/hero.webp'
-import Header from '@/components/header.astro'
-import AboutMe from '@/components/sections/about-me.astro'
-import Blog from '@/components/sections/blog.astro'
-import EditorialRoles from '@/components/sections/editorial-roles.astro'
-import FutureOfWork from '@/components/sections/future-of-work.astro'
-import InvitedKeynoteTalks from '@/components/sections/invited-keynote-talks.astro'
-import Publications from '@/components/sections/publications.astro'
-import Teachings from '@/components/sections/teachings.astro'
-import Visitings from '@/components/sections/visitings.astro'
-import ShapeWave from '@/components/shape-wave.astro'
+import editorialTalk from '@/assets/editorial-talk.webp'
+import hero from '@/assets/hero-waterfront.webp'
+import personal from '@/assets/personal-waterfront.webp'
+import researchTalk from '@/assets/research-talk.webp'
+import Button from '@/components/button.astro'
+import SectionHead from '@/components/section-head.astro'
+import Tile from '@/components/tile.astro'
 import BaseLayout from '@/layouts/base-layout.astro'
+
+const moments = [
+    {
+        alt: 'Yasin Rofcanin in a relaxed photograph on the water',
+        caption: 'Beyond the university — moments of reflection',
+        src: personal,
+    },
+    {
+        alt: 'Yasin Rofcanin presenting at an academic event',
+        caption: 'Developing ideas through scholarly dialogue',
+        src: editorialTalk,
+    },
+    {
+        alt: 'Yasin Rofcanin presenting research on work and family',
+        caption: 'Taking research into conversations',
+        src: researchTalk,
+    },
+]
 ---
 
 <BaseLayout
-    description="Personal homepage of Yasin Rofcanin, Professor of Organisational Psychology and Human Resource Management at the University of Bath."
-    title="Yasin Rofcanin – Yasin Rofcanin Personal Homepage">
-    <Header />
-    <div class="relative mt-20 h-[600px] w-full overflow-hidden">
-        <Image
-            alt=""
-            class="h-full w-full object-cover"
-            fetchpriority="high"
-            height={600}
-            loading="eager"
-            src={hero}
-            width={1920}
-        />
-        <div class="absolute right-0 bottom-0 p-3 text-end lg:p-12">
-            <h1 class="font-secondary text-6xl text-surface lg:text-8xl">
-                Yasin Rofcanin
-            </h1>
-            <p class="text-[15px] font-bold text-surface lg:text-2xl">
-                Chair (Professor) in Organisational Psychology and Human
-                Resource Management
-                <br />
-                <em>Co-Director of Future of Work Research (FoW) Centre</em>
-                <br />
-                <em>School of Management, University of Bath</em>
-                <br />
-                <em>Associate Editor of Human Relations</em>
-                <br />
-                <em>Associate Editor at Journal of Management Studies</em>
+    description="Professor Yasin Rofcanin — academic research into human flourishing, proactive work design and work–family life."
+    title="The Future of Work Is Fundamentally Human">
+    <div class="wrap flex flex-col-reverse sm:grid sm:min-h-145 sm:grid-cols-2 lg:min-h-170 lg:grid-cols-[1fr_0.9fr]">
+        <div class="flex flex-col justify-center pt-14 pb-17.5 sm:py-15 sm:pr-9 lg:py-27.5 lg:pr-15">
+            <p class="eyebrow mb-0">
+                Professor of Organisational Psychology &amp; Human Resource
+                Management
             </p>
+            <h1>The future of work is fundamentally human.</h1>
+            <p class="max-w-120 text-lg text-[#4d595d]">
+                I study how people find meaning, flourish and build fulfilling
+                lives — at work and beyond it.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <Button href="/research/">Explore my research ↗</Button>
+                <Button href="/about/" variant="secondary">
+                    The story behind the work
+                </Button>
+            </div>
+        </div>
+        <div class="relative min-h-105 overflow-hidden sm:min-h-145 lg:min-h-170">
+            <Image
+                alt="Yasin Rofcanin in a navy suit by the waterfront"
+                class="absolute inset-0 size-full object-cover object-[center_38%]"
+                fetchpriority="high"
+                loading="eager"
+                sizes="(min-width: 1290px) 560px, (min-width: 651px) 50vw, 100vw"
+                src={hero}
+                widths={[480, 768, 1152]}
+            />
+            <div class="absolute inset-x-0 top-1/2 bottom-0 bg-linear-to-b from-transparent to-[#192329]/40"></div>
+            <span class="absolute bottom-5.5 left-6 text-[10px] tracking-[0.15em] text-white uppercase">
+                Yasin Rofcanin · A personal perspective on work
+            </span>
         </div>
     </div>
 
-    <main>
-        <AboutMe />
+    <div class="border-y border-rule bg-paper">
+        <ul class="wrap flex flex-col gap-2 py-6 text-[11px] font-bold tracking-[0.13em] uppercase sm:flex-row sm:items-center sm:justify-between sm:gap-7.5">
+            <li>University of Bath</li>
+            <li>Future of Work Research Centre</li>
+            <li>Human Relations · Associate Editor</li>
+        </ul>
+    </div>
 
-        <Publications />
-        <ShapeWave class="h-14 w-full fill-surface" />
+    <section class="section">
+        <div class="wrap grid gap-7.5 md:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+            <div>
+                <p class="eyebrow mb-0">
+                    01 / The question behind the research
+                </p>
+                <h2>What helps people live better lives?</h2>
+            </div>
+            <div>
+                <p class="lede">
+                    My curiosity about organisational psychology began with a
+                    simple question: what makes people happy, engaged and able
+                    to flourish at work?
+                </p>
+                <p>
+                    Over time, that question led me beyond the workplace — to
+                    our relationships, family lives and the ways our
+                    professional experiences shape who we are. I believe
+                    understanding work means understanding the whole person.
+                </p>
+                <Button href="/about/" variant="secondary">
+                    Read my story ↗
+                </Button>
+            </div>
+        </div>
+    </section>
 
-        <Blog />
+    <section class="section border-y border-rule bg-paper">
+        <div class="wrap">
+            <SectionHead
+                eyebrow="02 / Research"
+                title="Three lines of inquiry.">
+                Connected interests in individual agency, the work–family
+                interface and the changing organisation of work.
+            </SectionHead>
+            <div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
+                <Tile marker="I." title="Shaping meaningful work">
+                    Job crafting, playful work design and the capacity of
+                    employees to shape their own experience.
+                </Tile>
+                <Tile marker="II." title="Living across work and family">
+                    How wellbeing, supportive leadership and relationships
+                    extend across life domains.
+                </Tile>
+                <Tile marker="III." title="Designing a human future">
+                    Flexible work, digital change, AI and organisational
+                    practices that preserve human agency.
+                </Tile>
+            </div>
+            <div class="mt-4">
+                <Button href="/research/" variant="secondary">
+                    Explore research &amp; publications ↗
+                </Button>
+            </div>
+        </div>
+    </section>
 
-        <InvitedKeynoteTalks />
+    <section class="section">
+        <div class="wrap">
+            <SectionHead
+                eyebrow="03 / A life in ideas"
+                title="Research happens in conversation.">
+                The moments behind academic work: speaking, exchanging ideas and
+                creating space for others.
+            </SectionHead>
+            <div class="grid gap-4.5 sm:grid-cols-3">
+                {moments.map(moment => (
+                    <figure>
+                        <Image
+                            alt={moment.alt}
+                            class="h-80 w-full object-cover sm:h-82.5"
+                            sizes="(min-width: 1290px) 400px, (min-width: 651px) 33vw, 100vw"
+                            src={moment.src}
+                            widths={[400, 800]}
+                        />
+                        <figcaption class="mt-3 text-[13px] text-slate">
+                            {moment.caption}
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    </section>
 
-        <EditorialRoles />
-        <hr class="container mx-auto border-black" />
+    <section class="bg-sand py-18.5">
+        <div class="wrap">
+            <p class="eyebrow mb-0">The guiding idea</p>
+            <blockquote class="my-0 max-w-230 text-[clamp(28px,3.4vw,47px)] leading-normal">
+                “Work is part of life, not apart from it.”
+            </blockquote>
+            <p class="text-xs text-slate">A personal research philosophy</p>
+        </div>
+    </section>
 
-        <FutureOfWork />
-
-        <Teachings />
-        <ShapeWave class="h-14 w-full fill-surface" />
-
-        <Visitings />
-    </main>
+    <section class="section bg-navy text-ivory">
+        <div class="wrap grid gap-7.5 md:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+            <div>
+                <p class="eyebrow mb-0 text-gold-light">
+                    04 / Leadership &amp; engagement
+                </p>
+                <h2>Connecting people. Advancing ideas.</h2>
+            </div>
+            <div class="text-[#c4c9ca]">
+                <p class="lede text-[#c4c9ca]">
+                    I see scholarly leadership as a chance to support academic
+                    communities, create dialogue and help research travel across
+                    disciplinary and geographical boundaries.
+                </p>
+                <p>
+                    Co-Director, Future of Work Research Centre, University of
+                    Bath · Associate Editor, <em>Human Relations</em>.
+                </p>
+                <Button href="/leadership/" variant="light">
+                    Leadership &amp; international engagement ↗
+                </Button>
+            </div>
+        </div>
+    </section>
 </BaseLayout>

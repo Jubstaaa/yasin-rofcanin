@@ -31,7 +31,11 @@
         "collect": {
             "numberOfRuns": 3,
             "staticDistDir": "dist",
-            "url": ["http://localhost/"]
+            "url": [
+                "http://localhost/",
+                "http://localhost/research/",
+                "http://localhost/about/"
+            ]
         }
     }
 }

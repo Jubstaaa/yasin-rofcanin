@@ -1,42 +1,51 @@
 import { describe, expect, test } from 'bun:test'
 
-import { publicationGroups } from './publications'
+import { countLabel, matches, publications, searchText } from './publications'
 
-const publications = publicationGroups.flatMap(group => group.publications)
+const record = (index: number) => {
+    const publication = publications[index]
+    if (!publication) throw new Error('missing publication')
+    return {
+        text: searchText(publication),
+        theme: publication.theme,
+        year: String(publication.year),
+    }
+}
 
-describe('publicationGroups', () => {
-    test('has three groups with an intro and at least one publication', () => {
-        expect(publicationGroups).toHaveLength(3)
-        for (const group of publicationGroups) {
-            expect(group.intro).not.toBe('')
-            expect(group.publications.length).toBeGreaterThan(0)
-        }
+const none = { query: '', theme: '', year: '' }
+
+describe('publication filter', () => {
+    test('keeps every record when nothing is selected', () => {
+        expect(publications.every((_, i) => matches(record(i), none))).toBe(
+            true
+        )
     })
 
-    test('links every publication over https', () => {
-        for (const { href } of publications)
-            expect(new URL(href).protocol).toBe('https:')
+    test('searches title, authors and journal without case or accents', () => {
+        expect(matches(record(9), { ...none, query: 'MIT SLOAN' })).toBe(true)
+        expect(matches(record(0), { ...none, query: 'bakker' })).toBe(true)
+        expect(matches(record(0), { ...none, query: 'surveillance' })).toBe(
+            false
+        )
     })
 
-    test('lists every publication once', () => {
-        const hrefs = publications.map(publication => publication.href)
-        expect(new Set(hrefs).size).toBe(hrefs.length)
+    test('combines the year and theme filters', () => {
+        expect(matches(record(9), { ...none, year: '2025' })).toBe(true)
+        expect(matches(record(0), { ...none, year: '2025' })).toBe(false)
+        expect(
+            matches(record(3), {
+                ...none,
+                theme: 'Future of work',
+                year: '2026',
+            })
+        ).toBe(true)
+        expect(matches(record(3), { ...none, theme: 'Work–family' })).toBe(
+            false
+        )
     })
 
-    test('gives every publication its own title', () => {
-        const awaitingOwner = new Set([
-            'https://psycnet.apa.org/record/2017-24675-001',
-        ])
-        const titles = publications
-            .filter(publication => !awaitingOwner.has(publication.href))
-            .map(publication =>
-                publication.title
-                    .normalize('NFKC')
-                    .replaceAll('\u2010', '-')
-                    .replace(/\.$/, '')
-                    .trim()
-                    .toLowerCase()
-            )
-        expect(new Set(titles).size).toBe(titles.length)
+    test('counts records in singular and plural', () => {
+        expect(countLabel(1)).toBe('1 selected record')
+        expect(countLabel(10)).toBe('10 selected records')
     })
 })
