@@ -14,7 +14,10 @@ import BaseLayout from '@/layouts/base-layout.astro'
         title="Studying work in the context of life."
     />
 
-    <section class="section">
+    <section aria-labelledby="strands" class="section">
+        <h2 class="sr-only" id="strands">
+            Research strands
+        </h2>
         <div class="wrap grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
             <Tile marker="I." title="Proactive work design and meaning">
                 Job crafting, playful work design, individualised arrangements

@@ -8,10 +8,11 @@
     --color-navy: #202d36;
     --color-navy-deep: #182630;
     --color-gold: #a08259;
+    --color-gold-ink: #765a36;
     --color-gold-light: #c6a879;
     --color-sand: #e8e0d3;
     --color-sand-deep: #e7ddcd;
-    --color-slate: #626b6e;
+    --color-slate: #566165;
     --color-rule: #dcd5c9;
 }
 
@@ -48,7 +49,7 @@
     }
 
     a:hover {
-        @apply text-[#8c6a3f];
+        @apply text-gold-ink;
     }
 
     :focus-visible {
@@ -65,7 +66,7 @@
 }
 
 @utility eyebrow {
-    @apply text-[11px] font-bold tracking-[0.2em] text-gold uppercase;
+    @apply text-[11px] font-bold tracking-[0.2em] text-gold-ink uppercase;
 }
 
 @utility lede {

@@ -43,8 +43,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
         <SiteHeader />
         <main id="content">
             <slot />
+            {cta && <ContactCta />}
         </main>
-        {cta && <ContactCta />}
         <SiteFooter />
     </body>
 </html>
