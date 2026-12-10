@@ -3,30 +3,48 @@ import '@/styles/global.css'
 
 import { Font } from 'astro:assets'
 
+import ContactCta from '@/components/contact-cta.astro'
+import SiteFooter from '@/components/site-footer.astro'
+import SiteHeader from '@/components/site-header.astro'
+
 interface Props {
+    cta?: boolean
     description: string
     title: string
 }
 
-const { description, title } = Astro.props
+const { cta = true, description, title } = Astro.props
+const fullTitle = `${title} | Professor Yasin Rofcanin`
+const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta content="width=device-width, initial-scale=1" name="viewport" />
-        <title>{title}</title>
+        <meta content="#202d36" name="theme-color" />
+        <title>{fullTitle}</title>
         <meta content={description} name="description" />
-        <link
-            href="/favicon.ico"
-            rel="icon"
-            sizes="16x16"
-            type="image/x-icon"
-        />
-        <Font cssVariable="--font-quattrocento-sans" preload />
-        <Font cssVariable="--font-rancho" preload />
+        <link href={canonical} rel="canonical" />
+        <meta content={fullTitle} property="og:title" />
+        <meta content={description} property="og:description" />
+        <meta content="website" property="og:type" />
+        <meta content={canonical} property="og:url" />
+        <link href="/favicon.png" rel="icon" type="image/png" />
+        <Font cssVariable="--font-gelasio" preload />
+        <Font cssVariable="--font-arimo" preload />
     </head>
-    <body class="relative antialiased">
-        <slot />
+    <body>
+        <a
+            class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:bg-paper focus:px-3 focus:py-2"
+            href="#content">
+            Skip to content
+        </a>
+        <SiteHeader />
+        <main id="content">
+            <slot />
+            {cta && <ContactCta />}
+        </main>
+        <SiteFooter />
     </body>
 </html>

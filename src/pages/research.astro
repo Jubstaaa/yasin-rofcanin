@@ -1,0 +1,51 @@
+---
+import PageHero from '@/components/page-hero.astro'
+import PublicationArchive from '@/components/publication-archive.astro'
+import Tile from '@/components/tile.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout
+    description="Research by Professor Yasin Rofcanin on proactive work design, work–family dynamics and human-centred organisations, with a searchable selection of publications."
+    title="Research & Publications">
+    <PageHero
+        crumb="02 / Research & publications"
+        lede="Three connected strands explore how people shape their work, how work and personal life influence one another, and what human-centred organisations might become."
+        title="Studying work in the context of life."
+    />
+
+    <section aria-labelledby="strands" class="section">
+        <h2 class="sr-only" id="strands">
+            Research strands
+        </h2>
+        <div class="wrap grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
+            <Tile marker="I." title="Proactive work design and meaning">
+                Job crafting, playful work design, individualised arrangements
+                and experiences of meaningful work.
+            </Tile>
+            <Tile marker="II." title="Work–family dynamics and wellbeing">
+                Family-supportive supervision, wellbeing, spillover and
+                enrichment between professional and personal life.
+            </Tile>
+            <Tile
+                marker="III."
+                title="The future of work and human-centred organisations">
+                Leadership, AI, flexible employment practices, surveillance and
+                human agency in changing workplaces.
+            </Tile>
+        </div>
+    </section>
+
+    <section class="section border-y border-rule bg-paper">
+        <div class="wrap">
+            <p class="eyebrow mb-0">Selected publication archive</p>
+            <h2>Evidence, questions and ideas.</h2>
+            <p class="lede">
+                Search this curated selection by title, year or research area.
+                For the complete bibliography and updated publication status,
+                visit the University of Bath research portal.
+            </p>
+            <PublicationArchive />
+        </div>
+    </section>
+</BaseLayout>

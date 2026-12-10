@@ -1,0 +1,18 @@
+---
+interface Props {
+    meta: string
+    title: string
+}
+
+const { meta, title } = Astro.props
+---
+
+<article class="border-t border-rule py-7">
+    <p class="mb-0 text-[11px] tracking-[0.12em] text-gold-ink uppercase">
+        {meta}
+    </p>
+    <h3 class="text-[25px]">{title}</h3>
+    <p>
+        <slot />
+    </p>
+</article>

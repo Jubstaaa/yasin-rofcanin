@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets'
+
+import personal from '@/assets/personal-waterfront.webp'
+import PageHero from '@/components/page-hero.astro'
+import Tile from '@/components/tile.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+
+const journey = [
+    {
+        place: 'Boğaziçi University',
+        text: 'Undergraduate and MBA study in management, establishing an interest in people and organisations.',
+        title: 'Early foundations',
+    },
+    {
+        place: 'Warwick Business School',
+        text: 'A PhD in organisational behaviour and human resource management, developing the research questions that continue to guide my scholarship.',
+        title: 'Doctoral research',
+    },
+    {
+        place: 'University of Bath',
+        text: 'Professor of Organisational Psychology and Human Resource Management, and Co-Director of the Future of Work Research Centre.',
+        title: 'Research, teaching and leadership',
+    },
+    {
+        place: 'International collaboration',
+        text: 'Research partnerships, visiting affiliations and scholarly collaboration with colleagues internationally.',
+        title: 'Ideas across borders',
+    },
+]
+---
+
+<BaseLayout
+    description="The academic journey of Professor Yasin Rofcanin and his research philosophy: work is part of life, not apart from it."
+    title="About">
+    <PageHero
+        crumb="01 / About me"
+        lede="An academic journey shaped by an enduring interest in what makes people happy, engaged and able to flourish — at work and beyond it."
+        title="Curiosity about work. Commitment to people."
+    />
+
+    <section class="section">
+        <div class="wrap grid items-center gap-15 md:grid-cols-2">
+            <div>
+                <p class="eyebrow mb-0">The person behind the research</p>
+                <h2>Understanding work means understanding life.</h2>
+                <p class="lede">
+                    I was drawn to organisational psychology by wanting to
+                    understand how people can lead more fulfilling working
+                    lives.
+                </p>
+                <p>
+                    That interest gradually became a wider curiosity about the
+                    dynamics between work and non-work life. People bring their
+                    relationships, aspirations and family experiences into work,
+                    just as they bring the emotions and resources of work back
+                    into their personal lives.
+                </p>
+                <p>
+                    I am interested in how organisations can create better
+                    conditions for people to thrive without losing sight of what
+                    matters beyond professional achievement.
+                </p>
+            </div>
+            <Image
+                alt="A relaxed personal photograph of Yasin Rofcanin near the water"
+                class="h-90 w-full object-cover sm:h-137.5"
+                sizes="(min-width: 1290px) 600px, (min-width: 768px) 50vw, 100vw"
+                src={personal}
+                widths={[600, 1050]}
+            />
+        </div>
+    </section>
+
+    <section class="section border-y border-rule bg-paper">
+        <div class="wrap">
+            <p class="eyebrow mb-0">My research philosophy</p>
+            <h2>Work is part of life, not apart from it.</h2>
+            <p class="lede max-w-200">
+                Meaningful work, individual agency and supportive organisations
+                matter because they influence not only professional performance,
+                but the quality of human life.
+            </p>
+            <div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
+                <Tile marker="01" title="Agency and possibility">
+                    Employees actively shape work through creativity,
+                    proactivity and everyday choices — although not everyone has
+                    the same opportunities to do so.
+                </Tile>
+                <Tile marker="02" title="Relationships and support">
+                    Flourishing is never solely individual. Leaders, colleagues
+                    and organisational structures can open or constrain
+                    possibilities.
+                </Tile>
+                <Tile marker="03" title="Lives beyond work">
+                    To understand wellbeing, we must examine the relationships
+                    between employment, family, leisure and personal meaning.
+                </Tile>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap grid gap-7.5 md:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+            <div>
+                <p class="eyebrow mb-0">Academic journey</p>
+                <h2>Across institutions and ideas.</h2>
+            </div>
+            <ol class="border-l border-gold pl-7">
+                {journey.map(step => (
+                    <li class="relative mb-9 before:absolute before:top-2 before:-left-8.75 before:size-3.25 before:rounded-full before:bg-gold">
+                        <p class="mb-0 text-sm font-bold tracking-widest text-gold-ink uppercase">
+                            {step.place}
+                        </p>
+                        <h3>{step.title}</h3>
+                        <p>{step.text}</p>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+</BaseLayout>

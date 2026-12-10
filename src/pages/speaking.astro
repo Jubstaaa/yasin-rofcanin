@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets'
+
+import keynote from '@/assets/keynote.webp'
+import Button from '@/components/button.astro'
+import PageHero from '@/components/page-hero.astro'
+import Tile from '@/components/tile.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout
+    description="Invited talks, workshops and teaching by Professor Yasin Rofcanin on flourishing at work, work–family life and the human side of AI."
+    title="Speaking & Teaching">
+    <PageHero
+        crumb="04 / Speaking & teaching"
+        lede="Invited talks, academic development workshops, doctoral teaching and dialogue about the future of work."
+        title="Ideas made richer in conversation."
+    />
+
+    <section class="section">
+        <div class="wrap grid items-center gap-15 md:grid-cols-2">
+            <Image
+                alt="Yasin Rofcanin speaking at an academic event"
+                class="h-90 w-full object-cover sm:h-137.5"
+                sizes="(min-width: 1290px) 600px, (min-width: 768px) 50vw, 100vw"
+                src={keynote}
+                widths={[600, 946]}
+            />
+            <div>
+                <p class="eyebrow mb-0">Speaking &amp; engagement</p>
+                <h2>Research that travels beyond the page.</h2>
+                <p class="lede">
+                    I enjoy conversations that connect research evidence to
+                    questions people and organisations care about.
+                </p>
+                <p>
+                    My speaking interests include flourishing at work,
+                    work–family relationships, meaningful work, proactive
+                    behaviour, people management and the human implications of
+                    AI and digital change.
+                </p>
+                <Button href="/contact/" variant="secondary">
+                    Invite me to speak ↗
+                </Button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section border-y border-rule bg-paper">
+        <div class="wrap">
+            <p class="eyebrow mb-0">Topics &amp; formats</p>
+            <div class="mt-6 grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
+                <Tile marker="01" title="Keynotes & invited seminars">
+                    Human-centred future of work, changing employment
+                    relationships and wellbeing.
+                </Tile>
+                <Tile marker="02" title="Editorial & research workshops">
+                    Developing theoretical contributions, research design and
+                    scholarly communication.
+                </Tile>
+                <Tile marker="03" title="MBA & doctoral teaching">
+                    Organisational psychology, human resource management, people
+                    analytics and research practice.
+                </Tile>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

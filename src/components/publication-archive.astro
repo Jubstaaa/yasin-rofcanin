@@ -1,0 +1,120 @@
+---
+import Button from '@/components/button.astro'
+import { researchPortal } from '@/lib/navigation'
+import {
+    countLabel,
+    publications,
+    searchText,
+    themes,
+} from '@/lib/publications'
+
+const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a)
+const field = 'w-full border border-rule bg-paper p-3.5 text-sm text-navy'
+---
+
+<div data-archive>
+    <div class="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_210px_210px]">
+        <input
+            aria-label="Search publications"
+            class:list={[field, 'sm:col-span-2 lg:col-span-1']}
+            data-query
+            placeholder="Search titles, journals or authors"
+            type="search"
+        />
+        <select aria-label="Filter by year" class={field} data-year>
+            <option value="">All years</option>
+            {years.map(year => (
+                <option>{year}</option>
+            ))}
+        </select>
+        <select aria-label="Filter by theme" class={field} data-theme>
+            <option value="">All themes</option>
+            {themes.map(theme => (
+                <option>{theme}</option>
+            ))}
+        </select>
+    </div>
+    <p aria-live="polite" class="eyebrow" data-count>
+        {countLabel(publications.length)}
+    </p>
+    <ol>
+        {publications.map(publication => (
+            <li
+                class="grid gap-4.5 border-b border-rule py-6 sm:grid-cols-[88px_1fr_140px]"
+                data-text={searchText(publication)}
+                data-theme={publication.theme}
+                data-year={publication.year}>
+                <p class="eyebrow mb-0">{publication.year}</p>
+                <div>
+                    <p class="mb-0 text-xs text-slate">{publication.theme}</p>
+                    <h3 class="my-1.5 text-xl sm:text-[21px]">
+                        {publication.title}
+                    </h3>
+                    <p class="mb-0 text-[13px] text-slate">
+                        {publication.authors} ({publication.year}).{' '}
+                        <em>{publication.venue}</em>.
+                    </p>
+                </div>
+                <div>
+                    <a
+                        class="border-b border-gold text-xs"
+                        href={publication.href}
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        Publication record ↗
+                        <span class="sr-only">: {publication.title}</span>
+                    </a>
+                </div>
+            </li>
+        ))}
+    </ol>
+    <p class="mt-6" data-empty hidden>
+        No publications match these filters.
+    </p>
+    <div class="mt-8">
+        <Button external href={researchPortal}>
+            View complete Bath publication record ↗
+        </Button>
+    </div>
+</div>
+
+<script>
+    import { countLabel, matches } from '@/lib/publications'
+
+    const archive = document.querySelector<HTMLElement>('[data-archive]')
+    const query = archive?.querySelector<HTMLInputElement>('[data-query]')
+    const year = archive?.querySelector<HTMLSelectElement>('[data-year]')
+    const theme = archive?.querySelector<HTMLSelectElement>('[data-theme]')
+    const count = archive?.querySelector<HTMLElement>('[data-count]')
+    const empty = archive?.querySelector<HTMLElement>('[data-empty]')
+    const rows = [
+        ...(archive?.querySelectorAll<HTMLElement>('[data-text]') ?? []),
+    ]
+
+    const update = () => {
+        const filter = {
+            query: query?.value ?? '',
+            theme: theme?.value ?? '',
+            year: year?.value ?? '',
+        }
+        let shown = 0
+        for (const row of rows) {
+            const visible = matches(
+                {
+                    text: row.dataset.text ?? '',
+                    theme: row.dataset.theme ?? '',
+                    year: row.dataset.year ?? '',
+                },
+                filter
+            )
+            row.hidden = !visible
+            if (visible) shown++
+        }
+        if (count) count.textContent = countLabel(shown)
+        if (empty) empty.hidden = shown !== 0
+    }
+
+    query?.addEventListener('input', update)
+    year?.addEventListener('change', update)
+    theme?.addEventListener('change', update)
+</script>

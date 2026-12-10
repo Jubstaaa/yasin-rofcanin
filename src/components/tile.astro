@@ -1,0 +1,16 @@
+---
+interface Props {
+    marker: string
+    title: string
+}
+
+const { marker, title } = Astro.props
+---
+
+<article class="border border-rule bg-paper px-7.5 py-8.5 sm:min-h-66">
+    <p class="mb-0 font-serif text-lg text-gold-ink">{marker}</p>
+    <h3>{title}</h3>
+    <p class="text-[15px] text-slate">
+        <slot />
+    </p>
+</article>

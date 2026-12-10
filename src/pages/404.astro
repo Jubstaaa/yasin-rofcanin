@@ -1,0 +1,18 @@
+---
+import Button from '@/components/button.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+---
+
+<BaseLayout
+    cta={false}
+    description="The page you were looking for could not be found."
+    title="Page not found">
+    <section class="section">
+        <div class="wrap">
+            <p class="eyebrow mb-0">404</p>
+            <h1>This page could not be found.</h1>
+            <p class="lede">It may have moved when the site was redesigned.</p>
+            <Button href="/">Back to the home page</Button>
+        </div>
+    </section>
+</BaseLayout>

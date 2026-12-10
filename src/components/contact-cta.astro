@@ -1,0 +1,21 @@
+---
+import Button from '@/components/button.astro'
+import { email } from '@/lib/navigation'
+---
+
+<section class="bg-sand-deep py-22.5">
+    <div class="wrap">
+        <p class="eyebrow mb-0">In conversation</p>
+        <h2 class="max-w-200">Good ideas begin with good conversations.</h2>
+        <p class="lede">
+            Research collaborations, speaking invitations, scholarly dialogue
+            and doctoral enquiries.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+            <Button href={`mailto:${email}`}>Get in touch ↗</Button>
+            <Button href="/contact/" variant="secondary">
+                Contact &amp; collaborations
+            </Button>
+        </div>
+    </div>
+</section>

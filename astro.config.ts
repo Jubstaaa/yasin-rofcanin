@@ -2,50 +2,31 @@ import tailwindcss from '@tailwindcss/vite'
 import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
 
-import { YOUTUBE_EMBED_ORIGIN, YOUTUBE_POSTER_ORIGIN } from './src/lib/youtube'
-
 export default defineConfig({
     fonts: [
         {
-            cssVariable: '--font-quattrocento-sans',
-            name: 'Quattrocento Sans',
+            cssVariable: '--font-gelasio',
+            name: 'Gelasio',
+            provider: fontProviders.google(),
+            styles: ['normal', 'italic'],
+            weights: [400],
+        },
+        {
+            cssVariable: '--font-arimo',
+            name: 'Arimo',
             provider: fontProviders.google(),
             styles: ['normal'],
             weights: [400, 700],
         },
-        {
-            cssVariable: '--font-rancho',
-            name: 'Rancho',
-            provider: fontProviders.google(),
-            styles: ['normal'],
-            weights: [400],
-        },
     ],
-    integrations: [
-        icon({
-            include: {
-                mdi: [
-                    'close',
-                    'email',
-                    'linkedin',
-                    'menu',
-                    'pencil',
-                    'school',
-                    'send',
-                ],
-            },
-        }),
-    ],
-
+    integrations: [icon({ include: { mdi: ['close', 'menu'] } })],
     security: {
         csp: {
             directives: [
                 "default-src 'self'",
-                `img-src 'self' data: ${YOUTUBE_POSTER_ORIGIN}`,
+                "img-src 'self' data:",
                 "font-src 'self'",
-
                 "connect-src 'self' https://cloudflareinsights.com",
-                `frame-src ${YOUTUBE_EMBED_ORIGIN}`,
                 "object-src 'none'",
                 "base-uri 'self'",
                 "form-action 'self'",
@@ -56,5 +37,6 @@ export default defineConfig({
             },
         },
     },
+    site: 'https://yasinrofcanin.com',
     vite: { plugins: [tailwindcss()] },
 })

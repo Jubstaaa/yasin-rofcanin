@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+
+import logo from '@/assets/yr-signature-logo.png'
+import { isCurrent, pages } from '@/lib/navigation'
+
+const { pathname } = Astro.url
+---
+
+<div class="h-[7px] bg-navy"></div>
+<header class="sticky top-0 z-40 border-b border-rule bg-ivory/97 backdrop-blur-md">
+    <nav
+        aria-label="Main navigation"
+        class="wrap relative flex h-19.5 items-center justify-between gap-4.5 min-[651px]:h-22">
+        <a
+            aria-label="Yasin Rofcanin, home"
+            class="flex shrink-0 items-center focus-visible:outline-offset-7"
+            href="/">
+            <Image
+                alt=""
+                class="h-auto max-h-16 w-[min(65vw,240px)] object-contain object-left min-[651px]:max-h-19 min-[651px]:w-68.75"
+                loading="eager"
+                src={logo}
+                width={550}
+            />
+        </a>
+        <button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            class="cursor-pointer text-navy min-[951px]:hidden"
+            data-menu-toggle
+            type="button">
+            <Icon
+                aria-hidden="true"
+                class="size-7 in-aria-expanded:hidden"
+                name="mdi:menu"
+            />
+            <Icon
+                aria-hidden="true"
+                class="hidden size-7 in-aria-expanded:block"
+                name="mdi:close"
+            />
+        </button>
+        <div
+            class="absolute inset-x-0 top-full hidden flex-col items-start gap-5.5 border-b border-rule bg-ivory p-6.5 data-open:flex min-[951px]:static min-[951px]:flex min-[951px]:flex-row min-[951px]:items-center min-[951px]:border-0 min-[951px]:bg-transparent min-[951px]:p-0"
+            data-menu
+            id="site-menu">
+            {pages.map(page => (
+                <a
+                    aria-current={
+                        isCurrent(page.href, pathname) ? 'page' : undefined
+                    }
+                    class="text-[11px] font-bold tracking-[0.09em] uppercase aria-[current=page]:text-gold-ink"
+                    href={page.href}>
+                    {page.label}
+                </a>
+            ))}
+        </div>
+    </nav>
+</header>
+
+<script>
+    const toggle =
+        document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+    const menu = document.querySelector<HTMLElement>('[data-menu]')
+    const setOpen = (open: boolean) => {
+        toggle?.setAttribute('aria-expanded', String(open))
+        menu?.toggleAttribute('data-open', open)
+    }
+    toggle?.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true')
+    })
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setOpen(false)
+    })
+</script>
