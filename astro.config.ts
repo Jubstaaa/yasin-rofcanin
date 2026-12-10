@@ -21,6 +21,7 @@ export default defineConfig({
         },
     ],
     integrations: [icon({ include: { mdi: ['close', 'menu'] } }), sitemap()],
+    markdown: { syntaxHighlight: false },
     security: {
         csp: {
             directives: [
