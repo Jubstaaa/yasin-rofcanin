@@ -1,4 +1,5 @@
 ---
+import Arrow from '@/components/arrow.astro'
 import Button from '@/components/button.astro'
 import FeatureItem from '@/components/feature-item.astro'
 import PageHero from '@/components/page-hero.astro'
@@ -29,7 +30,7 @@ import { email, researchPortal } from '@/lib/navigation'
                     address. I aim to respond as other commitments allow.
                 </p>
                 <Button href={`mailto:${email}?subject=Website%20enquiry`}>
-                    Email Yasin ↗
+                    Email Yasin <Arrow />
                 </Button>
             </div>
             <div>
@@ -51,7 +52,8 @@ import { email, researchPortal } from '@/lib/navigation'
                         href={researchPortal}
                         rel="noopener noreferrer"
                         target="_blank">
-                        Research portal and institutional contact ↗
+                        Research portal and institutional contact <Arrow />
+                        <span class="sr-only">(opens in a new tab)</span>
                     </a>
                 </FeatureItem>
             </div>

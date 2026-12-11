@@ -14,6 +14,12 @@
     --color-sand-deep: #e7ddcd;
     --color-slate: #566165;
     --color-rule: #dcd5c9;
+    --color-parchment: #e6dbca;
+    --color-navy-soft: #42525d;
+    --color-ivory-muted: #e4ddd1;
+    --color-slate-deep: #4d595d;
+    --color-mist: #c4c9ca;
+    --color-shade: #192329;
 }
 
 @layer base {
@@ -70,5 +76,5 @@
 }
 
 @utility lede {
-    @apply text-xl/[1.75] text-[#566165];
+    @apply text-xl/[1.75] text-slate;
 }
