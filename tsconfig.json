@@ -2,8 +2,7 @@
     "extends": ["astro/tsconfigs/strict", "@jubstaa/config/tsconfig/base"],
     "compilerOptions": {
         "baseUrl": ".",
-        "paths": { "@/*": ["src/*"] },
-        "types": ["bun"]
+        "paths": { "@/*": ["src/*"] }
     },
     "include": [".astro/types.d.ts", ".dependency-cruiser.ts", "**/*"],
     "exclude": ["dist"]

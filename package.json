@@ -19,7 +19,7 @@
         "lint": "eslint .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "test": "bun test",
+        "test": "vitest run",
         "audit": "bun audit --audit-level=high",
         "knip": "knip",
         "jscpd": "jscpd",
@@ -38,7 +38,7 @@
         "@jubstaa/config": "^3.25.0",
         "@lhci/cli": "0.16.1",
         "@tailwindcss/vite": "^4.3.5",
-        "@types/bun": "^1.4.4",
+        "@types/node": "^26",
         "dependency-cruiser": "^18.8.0",
         "eslint": "^10.15.0",
         "eslint-plugin-astro": "^3.2.1",
@@ -46,11 +46,13 @@
         "jscpd": "^5.4.3",
         "knip": "^6.47.0",
         "lefthook": "^2.3.2",
+        "node-html-parser": "^9.0.10",
         "prettier": "^3.10.1",
         "prettier-plugin-astro": "^1.1.2",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
-        "typescript": "npm:@typescript/typescript6@^6.0.2"
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "^5.1.2"
     },
     "overrides": {
         "postcss": "^8.5.23",
