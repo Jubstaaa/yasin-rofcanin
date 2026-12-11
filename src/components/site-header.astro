@@ -73,6 +73,8 @@ const { pathname } = Astro.url
         setOpen(toggle.getAttribute('aria-expanded') !== 'true')
     })
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') setOpen(false)
+        if (event.key !== 'Escape' || !menu?.hasAttribute('data-open')) return
+        setOpen(false)
+        toggle?.focus()
     })
 </script>

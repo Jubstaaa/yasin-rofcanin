@@ -8,9 +8,9 @@ interface Props {
 const { external = false, href, variant = 'primary' } = Astro.props
 
 const variants = {
-    light: 'border-[#e6dbca] bg-[#e6dbca] text-navy hover:bg-ivory hover:text-navy',
+    light: 'border-parchment bg-parchment text-navy hover:bg-ivory hover:text-navy',
     primary:
-        'border-navy bg-navy text-white hover:border-[#42525d] hover:bg-[#42525d] hover:text-white',
+        'border-navy bg-navy text-white hover:border-navy-soft hover:bg-navy-soft hover:text-white',
     secondary:
         'border-navy bg-transparent text-navy hover:bg-navy hover:text-white',
 }
@@ -25,4 +25,5 @@ const variants = {
     rel={external ? 'noopener noreferrer' : undefined}
     target={external ? '_blank' : undefined}>
     <slot />
+    {external && <span class="sr-only"> (opens in a new tab)</span>}
 </a>

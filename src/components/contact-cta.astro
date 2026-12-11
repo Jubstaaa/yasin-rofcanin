@@ -1,4 +1,5 @@
 ---
+import Arrow from '@/components/arrow.astro'
 import Button from '@/components/button.astro'
 import { email } from '@/lib/navigation'
 ---
@@ -12,7 +13,9 @@ import { email } from '@/lib/navigation'
             and doctoral enquiries.
         </p>
         <div class="mt-4 flex flex-wrap gap-3">
-            <Button href={`mailto:${email}`}>Get in touch ↗</Button>
+            <Button href={`mailto:${email}`}>
+                Get in touch <Arrow />
+            </Button>
             <Button href="/contact/" variant="secondary">
                 Contact &amp; collaborations
             </Button>

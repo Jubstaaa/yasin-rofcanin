@@ -1,4 +1,5 @@
 ---
+import Arrow from '@/components/arrow.astro'
 import Button from '@/components/button.astro'
 import { researchPortal } from '@/lib/navigation'
 import {
@@ -61,8 +62,10 @@ const field = 'w-full border border-rule bg-paper p-3.5 text-sm text-navy'
                         href={publication.href}
                         rel="noopener noreferrer"
                         target="_blank">
-                        Publication record ↗
-                        <span class="sr-only">: {publication.title}</span>
+                        Publication record <Arrow />
+                        <span class="sr-only">
+                            : {publication.title} (opens in a new tab)
+                        </span>
                     </a>
                 </div>
             </li>
@@ -73,7 +76,7 @@ const field = 'w-full border border-rule bg-paper p-3.5 text-sm text-navy'
     </p>
     <div class="mt-8">
         <Button external href={researchPortal}>
-            View complete Bath publication record ↗
+            View complete Bath publication record <Arrow />
         </Button>
     </div>
 </div>
