@@ -11,10 +11,11 @@ import SiteHeader from '@/components/site-header.astro'
 interface Props {
     cta?: boolean
     description: string
+    noindex?: boolean
     title: string
 }
 
-const { cta = true, description, title } = Astro.props
+const { cta = true, description, noindex = false, title } = Astro.props
 const fullTitle = `${title} | Professor Yasin Rofcanin`
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const share = await getImage({
@@ -34,11 +35,15 @@ const shareUrl = new URL(share.src, Astro.site)
         <meta content="#202d36" name="theme-color" />
         <title>{fullTitle}</title>
         <meta content={description} name="description" />
-        <link href={canonical} rel="canonical" />
+        {noindex ? (
+            <meta content="noindex" name="robots" />
+        ) : (
+            <link href={canonical} rel="canonical" />
+        )}
         <meta content={fullTitle} property="og:title" />
         <meta content={description} property="og:description" />
         <meta content="website" property="og:type" />
-        <meta content={canonical} property="og:url" />
+        {!noindex && <meta content={canonical} property="og:url" />}
         <meta content="Professor Yasin Rofcanin" property="og:site_name" />
         <meta content="en_GB" property="og:locale" />
         <meta content={shareUrl} property="og:image" />
