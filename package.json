@@ -35,7 +35,7 @@
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
         "@iconify-json/mdi": "^1.2.3",
-        "@jubstaa/config": "^3.25.0",
+        "@jubstaa/config": "^4.0.0",
         "@lhci/cli": "0.16.1",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26",
