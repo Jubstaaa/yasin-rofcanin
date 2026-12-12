@@ -77,6 +77,13 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
         expect(existsSync(join(outDir, path))).toBe(true)
     })
 
+    test('is indexable under its own canonical URL', () => {
+        expect(collect(href, 'meta[name="robots"]', 'content')).toEqual([])
+        expect(collect(href, 'link[rel="canonical"]', 'href')).toEqual([
+            new URL(href, 'https://yasinrofcanin.com').href,
+        ])
+    })
+
     test('carries no prototype notes', () => {
         expect(html.get(href)).not.toMatch(/prototype|before (public )?launch/i)
     })
@@ -96,6 +103,15 @@ describe('research page', () => {
 describe('not found page', () => {
     test('is built where nginx looks for it', () => {
         expect(existsSync(join(outDir, '404.html'))).toBe(true)
+    })
+
+    test('asks crawlers not to index it and names no canonical URL', () => {
+        const page = parse(readFileSync(join(outDir, '404.html'), 'utf8'))
+        expect(
+            page.querySelector('meta[name="robots"]')?.getAttribute('content')
+        ).toBe('noindex')
+        expect(page.querySelector('link[rel="canonical"]')).toBeNull()
+        expect(page.querySelector('meta[property="og:url"]')).toBeNull()
     })
 })
 
