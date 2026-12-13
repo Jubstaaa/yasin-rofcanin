@@ -119,6 +119,7 @@ export function matches(
     filter: PublicationFilter
 ): boolean {
     const query = normalize(filter.query.trim())
+
     return (
         (!query || record.text.includes(query)) &&
         (!filter.year || record.year === filter.year) &&

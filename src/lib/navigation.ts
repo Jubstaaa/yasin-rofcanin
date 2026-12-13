@@ -15,5 +15,6 @@ export const researchPortal =
 
 export function isCurrent(href: string, pathname: string): boolean {
     const path = pathname.endsWith('/') ? pathname : `${pathname}/`
+
     return href === '/' ? path === '/' : path.startsWith(href)
 }
