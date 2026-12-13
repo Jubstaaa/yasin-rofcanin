@@ -4,7 +4,11 @@ import { countLabel, matches, publications, searchText } from './publications'
 
 const record = (index: number) => {
     const publication = publications[index]
-    if (!publication) throw new Error('missing publication')
+
+    if (!publication) {
+        throw new Error('missing publication')
+    }
+
     return {
         text: searchText(publication),
         theme: publication.theme,

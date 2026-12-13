@@ -17,8 +17,10 @@ const fileOf = (href: string) => join(outDir, href, 'index.html')
 beforeAll(async () => {
     rmSync(outDir, { force: true, recursive: true })
     await build({ logLevel: 'error', outDir, root })
-    for (const page of pages)
+
+    for (const page of pages) {
         html.set(page.href, readFileSync(fileOf(page.href), 'utf8'))
+    }
 }, 120_000)
 
 function collect(href: string, selector: string, attribute: string) {
@@ -35,12 +37,14 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
             'meta[name="description"]',
             'content'
         )
+
         expect(description?.length).toBeGreaterThan(50)
     })
 
     test('serves every image from the site with an alt attribute', () => {
         const sources = collect(href, 'img', 'src')
         const alts = collect(href, 'img', 'alt')
+
         expect(sources.length).toBeGreaterThan(0)
         expect(sources.every(src => src?.startsWith('/_astro/'))).toBe(true)
         expect(alts.every(alt => alt !== null)).toBe(true)
@@ -57,7 +61,10 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
             (link): link is string =>
                 !!link && link.startsWith('/') && !link.startsWith('//')
         )
-        for (const link of internal) expect(existsSync(fileOf(link))).toBe(true)
+
+        for (const link of internal) {
+            expect(existsSync(fileOf(link))).toBe(true)
+        }
     })
 
     test('ships a CSP that pins scripts without unsafe-inline', () => {
@@ -66,6 +73,7 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
             'meta[http-equiv="content-security-policy"]',
             'content'
         )
+
         expect(policy).toContain("default-src 'self'")
         expect(policy).toMatch(/script-src [^;]*'sha256-/)
         expect(policy).not.toContain("'unsafe-inline'")
@@ -74,6 +82,7 @@ describe.each(pages.map(page => [page.href]))('built page %s', href => {
     test('has a share image that is built', () => {
         const [image] = collect(href, 'meta[property="og:image"]', 'content')
         const path = new URL(image ?? '').pathname
+
         expect(existsSync(join(outDir, path))).toBe(true)
     })
 
@@ -96,6 +105,7 @@ describe('research page', () => {
             '[data-text] a[target="_blank"]',
             'href'
         )
+
         expect(links).toEqual(publications.map(p => p.href))
     })
 })
@@ -107,6 +117,7 @@ describe('not found page', () => {
 
     test('asks crawlers not to index it and names no canonical URL', () => {
         const page = parse(readFileSync(join(outDir, '404.html'), 'utf8'))
+
         expect(
             page.querySelector('meta[name="robots"]')?.getAttribute('content')
         ).toBe('noindex')
@@ -121,12 +132,14 @@ describe('crawler files', () => {
         const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
             match => new URL(match[1] ?? '').pathname
         )
+
         expect(urls.toSorted()).toEqual(pages.map(page => page.href).toSorted())
     })
 
     test('robots.txt points at the sitemap index that is built', () => {
         const robots = readFileSync(join(outDir, 'robots.txt'), 'utf8')
         const [, url] = /^Sitemap: (.+)$/m.exec(robots) ?? []
+
         expect(existsSync(join(outDir, new URL(url ?? '').pathname))).toBe(true)
     })
 })
