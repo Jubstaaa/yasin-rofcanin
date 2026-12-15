@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         with:
             node-version-file: .node-version
             build: false
@@ -68,14 +68,14 @@ jobs:
     lighthouse:
         needs: pages-changed
         if: ${{ needs.pages-changed.outputs.pages == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/lighthouse.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         with:
             node-version-file: .node-version
 
     smoke:
         needs: pages-changed
         if: ${{ needs.pages-changed.outputs.pages == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         with:
             node-version-file: .node-version
             build-script: build
@@ -98,7 +98,7 @@ jobs:
             packages: write
             id-token: write
             attestations: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/image.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         with:
             image: ghcr.io/jubstaaa/yasin-rofcanin
             push: true
@@ -117,7 +117,7 @@ jobs:
     deploy:
         needs: check
         if: ${{ !cancelled() && github.event_name == 'push' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         permissions:
             contents: read
             packages: write
@@ -141,7 +141,7 @@ jobs:
         if: ${{ !cancelled() && needs.deploy.outputs.deployed == 'true' }}
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@a45ec983421971cba000a62cf962ff59fa11caf2 # v8.6.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@b7a6d8b26f675b07da03f95e3c875e1e47a9e3ab # v8.7.0
         with:
             base-urls: https://yasinrofcanin.com
             wait-for-url: 60
