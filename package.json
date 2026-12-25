@@ -37,7 +37,7 @@
         "@astrojs/check": "^0.9.12",
         "@iconify-json/mdi": "^1.2.3",
         "@jubstaa/config": "^5.4.0",
-        "@lhci/cli": "0.16.1",
+        "@lhci/cli": "0.18.0",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26",
         "dependency-cruiser": "^18.8.0",
