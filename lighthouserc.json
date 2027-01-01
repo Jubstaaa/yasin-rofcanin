@@ -3,11 +3,10 @@
         "extends": "./node_modules/@jubstaa/config/lighthouse.json",
         "assert": {},
         "collect": {
-            "staticDistDir": "dist",
             "url": [
-                "http://localhost/",
-                "http://localhost/research/",
-                "http://localhost/about/"
+                "https://yasinrofcanin.com/",
+                "https://yasinrofcanin.com/research/",
+                "https://yasinrofcanin.com/about/"
             ]
         }
     }
